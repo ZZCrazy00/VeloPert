@@ -77,6 +77,45 @@ def evaluate_model(model, loader, device) -> dict:
     return compute_metrics_gpu(all_trues, all_preds, all_x0s, device)
 
 
+def trajectory_consistency(traj: np.ndarray) -> dict:
+    """Quantify how well-behaved a predicted trajectory is over time.
+
+    traj: array [T, n_genes] of predicted expression at strictly increasing
+    time points for ONE (drug, dose, cell) trajectory.
+
+    Returns:
+      - smoothness:  mean |second difference| over time (lower = smoother;
+                     a high-frequency oscillating predictor blows this up).
+      - monotone_frac: fraction of genes whose trajectory is monotone
+                     (non-decreasing or non-increasing) — a soft proxy for
+                     biologically plausible saturating dynamics.
+    """
+    traj = np.asarray(traj, dtype=float)
+    if traj.shape[0] < 2:
+        return {"smoothness": float("nan"), "monotone_frac": float("nan")}
+    d1 = np.diff(traj, axis=0)
+    monotone = (d1 >= 0).all(axis=0) | (d1 <= 0).all(axis=0)
+    if traj.shape[0] < 3:
+        return {"smoothness": float("nan"), "monotone_frac": float(np.mean(monotone))}
+    second = np.diff(traj, n=2, axis=0)
+    return {
+        "smoothness": float(np.mean(np.abs(second))),
+        "monotone_frac": float(np.mean(monotone)),
+    }
+
+
+def aggregate_trajectory_consistency(trajs) -> dict:
+    """Mean trajectory_consistency over an iterable of [T, n_genes] arrays."""
+    rows = [trajectory_consistency(t) for t in trajs]
+    rows = [r for r in rows if not np.isnan(r["smoothness"])]
+    if not rows:
+        return {"smoothness": float("nan"), "monotone_frac": float("nan")}
+    return {
+        "smoothness": float(np.mean([r["smoothness"] for r in rows])),
+        "monotone_frac": float(np.mean([r["monotone_frac"] for r in rows])),
+    }
+
+
 def format_metrics(metrics: dict) -> str:
     """Pretty multi-line string for printing/logging."""
     lines = []

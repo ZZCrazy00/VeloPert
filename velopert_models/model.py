@@ -101,9 +101,26 @@ class SmoothTimeEncoder(nn.Module):
 
 
 class VeloPert(nn.Module):
+    """VeloPert.
+
+    Ablation knobs (all default to the full model, so existing checkpoints
+    load unchanged):
+      - use_ode=True            : if False, replace the Neural ODE with a
+                                  direct learned latent map (z0,drug,t)->z
+                                  to isolate the ODE's contribution.
+      - dec_time='smooth'       : decoder time path. 'smooth' = learnable
+                                  SmoothTimeEncoder (final model); 'sincos' =
+                                  the high-frequency TimeEncoder (the v1
+                                  oscillation failure mode); 'none' = no time
+                                  signal to the decoder.
+    """
     def __init__(self, gene_num, latent_dim=256, drug_feat_dim=1024, drug_dim=128,
-                 x0_dim=64, time_embed_dim=16):
+                 x0_dim=64, time_embed_dim=16, use_ode=True, dec_time="smooth"):
         super().__init__()
+        assert dec_time in ("smooth", "sincos", "none")
+        self.use_ode = use_ode
+        self.dec_time = dec_time
+
         self.encoder = nn.Sequential(
             nn.Linear(gene_num, 1024),
             nn.LayerNorm(1024),
@@ -113,8 +130,22 @@ class VeloPert(nn.Module):
         self.drug_encoder = ModulatedDrugEncoder(drug_feat_dim, drug_dim, cond_dim=1)
         self.odefunc = ODEFunc(latent_dim, drug_dim, time_embed_dim=time_embed_dim)
 
-        # Learnable smooth time embedding feeding the decoder.
-        self.dec_time_encoder = SmoothTimeEncoder(out_dim=time_embed_dim, hidden=32)
+        # Ablation: direct latent map replacing ODE integration.
+        if not use_ode:
+            self.latent_step = nn.Sequential(
+                nn.Linear(latent_dim + drug_dim + 1, 512),
+                nn.LayerNorm(512), nn.ELU(),
+                nn.Linear(512, latent_dim),
+            )
+
+        # Decoder time path.
+        time_dim = time_embed_dim
+        if dec_time == "smooth":
+            self.dec_time_encoder = SmoothTimeEncoder(out_dim=time_embed_dim, hidden=32)
+        elif dec_time == "sincos":
+            self.dec_time_encoder = TimeEncoder(embed_dim=time_embed_dim)
+        else:  # "none"
+            time_dim = 0
 
         self.x0_projector = nn.Sequential(
             nn.Linear(gene_num, x0_dim),
@@ -122,7 +153,7 @@ class VeloPert(nn.Module):
             nn.ReLU(),
         )
         self.decoder = nn.Sequential(
-            nn.Linear(latent_dim + x0_dim + time_embed_dim, 1024),
+            nn.Linear(latent_dim + x0_dim + time_dim, 1024),
             nn.LayerNorm(1024),
             nn.ReLU(),
             nn.Linear(1024, gene_num),
@@ -132,27 +163,33 @@ class VeloPert(nn.Module):
         z0 = self.encoder(x0)
         drug_embed = self.drug_encoder(drug_feat, dose)
 
-        def odefunc_wrapped(tau, z):
-            return self.odefunc(tau, z, drug_embed)
+        if self.use_ode:
+            def odefunc_wrapped(tau, z):
+                return self.odefunc(tau, z, drug_embed)
 
-        t_max = t.max().item()
-        t_eval = torch.cat([torch.tensor([0.0], device=x0.device), t.flatten()]).unique().sort()[0]
-        if self.training:
-            t_extra = torch.linspace(0, t_max, 5).to(x0.device)
-            t_eval = torch.cat([t_eval, t_extra]).unique().sort()[0]
+            t_max = t.max().item()
+            t_eval = torch.cat([torch.tensor([0.0], device=x0.device), t.flatten()]).unique().sort()[0]
+            if self.training:
+                t_extra = torch.linspace(0, t_max, 5).to(x0.device)
+                t_eval = torch.cat([t_eval, t_extra]).unique().sort()[0]
 
-        zt_all = odeint(odefunc_wrapped, z0, t_eval, method="rk4", options={"step_size": 0.1})
-
-        idx_t = torch.searchsorted(t_eval, t.flatten())
-        z_final = zt_all[idx_t, torch.arange(x0.shape[0]), :]
-
-        # smooth, low-frequency time embedding for the decoder
-        t_e = self.dec_time_encoder(t)
+            zt_all = odeint(odefunc_wrapped, z0, t_eval, method="rk4", options={"step_size": 0.1})
+            idx_t = torch.searchsorted(t_eval, t.flatten())
+            z_final = zt_all[idx_t, torch.arange(x0.shape[0]), :]
+            v0 = self.odefunc(torch.tensor(0.0).to(x0.device), z0, drug_embed)
+        else:
+            # Ablation: no ODE — one learned step conditioned on (z0, drug, t).
+            z_final = z0 + self.latent_step(torch.cat([z0, drug_embed, t.view(-1, 1)], dim=-1))
+            zt_all, t_eval = None, None
+            v0 = torch.zeros_like(z0)
 
         x0_proj = self.x0_projector(x0)
-        x_pred = self.decoder(torch.cat([z_final, x0_proj, t_e], dim=-1))
-
-        v0 = self.odefunc(torch.tensor(0.0).to(x0.device), z0, drug_embed)
+        if self.dec_time == "none":
+            dec_in = torch.cat([z_final, x0_proj], dim=-1)
+        else:
+            t_e = self.dec_time_encoder(t)
+            dec_in = torch.cat([z_final, x0_proj, t_e], dim=-1)
+        x_pred = self.decoder(dec_in)
 
         if return_path:
             return x_pred, v0, zt_all, t_eval, drug_embed

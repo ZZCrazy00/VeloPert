@@ -25,6 +25,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument('--latent_dim', type=int, default=256, help='Latent dimension')
     parser.add_argument('--drug_dim', type=int, default=128, help='Drug embedding dimension')
 
+    # Ablation knobs (defaults = full model)
+    parser.add_argument('--use_ode', type=lambda s: s.lower() != 'false',
+                        default=True, help='Use the Neural ODE (False = direct latent map)')
+    parser.add_argument('--dec_time', type=str, default='smooth',
+                        choices=['smooth', 'sincos', 'none'],
+                        help='Decoder time path')
+    parser.add_argument('--w_dir', type=float, default=1.0, help='Direction loss weight')
+    parser.add_argument('--w_deg', type=float, default=5.0, help='Degree-MSE loss weight')
+    parser.add_argument('--w_vnorm', type=float, default=0.01, help='Velocity-norm loss weight')
+    parser.add_argument('--w_curv', type=float, default=0.1, help='Curvature loss weight')
+    parser.add_argument('--tag', type=str, default='', help='Checkpoint name suffix')
+
     # Data
     parser.add_argument('--data_path', type=str, default=str(DEFAULT_DATA_PATH),
                         help='Path to h5ad data')

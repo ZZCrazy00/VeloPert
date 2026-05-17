@@ -82,13 +82,23 @@ def evaluate_model(model, loader, device):
 def train(args):
     device = torch.device(args.device if torch.cuda.is_available() else 'cpu')
     train_loader, val_loader, test_loader, gene_num = load_l1000_mdmt(args.data_path, args.drug_feat_path, split_name=args.split, batch_size=args.batch_size)
-    model = VeloPert(gene_num, latent_dim=args.latent_dim, drug_feat_dim=1024, drug_dim=args.drug_dim).to(device)
+    use_ode = getattr(args, 'use_ode', True)
+    dec_time = getattr(args, 'dec_time', 'smooth')
+    model = VeloPert(gene_num, latent_dim=args.latent_dim, drug_feat_dim=1024,
+                     drug_dim=args.drug_dim, use_ode=use_ode, dec_time=dec_time).to(device)
     optimizer = optim.Adam(model.parameters(), lr=args.lr)
-    
-    w_recon, w_dir_base, w_deg, w_vnorm, w_curv = 1.0, 1.0, 5.0, 0.01, 0.1
+
+    # Loss weights — overridable for ablations (e.g. --w_curv 0 --w_dir 0).
+    w_recon = getattr(args, 'w_recon', 1.0)
+    w_dir_base = getattr(args, 'w_dir', 1.0)
+    w_deg = getattr(args, 'w_deg', 5.0)
+    w_vnorm = getattr(args, 'w_vnorm', 0.01)
+    w_curv = getattr(args, 'w_curv', 0.1)
     warmup_epochs = 5
     best_val_loss, patience, counter = float('inf'), 20, 0
-    save_path = f'saved_models/velopert_{args.split}_best.pth'
+    tag = getattr(args, 'tag', '')
+    suffix = f'_{tag}' if tag else ''
+    save_path = f'saved_models/velopert_{args.split}{suffix}_best.pth'
     os.makedirs(os.path.dirname(save_path), exist_ok=True)
 
     for epoch in range(args.epochs):
@@ -138,6 +148,7 @@ def train(args):
     for k, v in metrics.items():
         if isinstance(v, (float, np.float32, np.float64)): print(f"{k}: {v:.4f}")
         else: print(f"{k}: {v}")
+    return metrics
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()

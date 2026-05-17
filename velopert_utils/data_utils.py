@@ -5,7 +5,14 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 
 class L1000Dataset(Dataset):
-    def __init__(self, adata, drug_feat_dict):
+    def __init__(self, adata, drug_feat_dict, time_override=None, dose_override=None):
+        """time_override / dose_override: optional 1-D arrays (one per obs) of
+        times in HOURS / raw doses that replace the measured values.
+
+        Used by the generalization studies to ask the model "what would you
+        predict at the *nearest seen* time/dose" — the strongest thing a
+        time-/dose-agnostic static model (XPert / TranSiGen) can do.
+        """
         self.adata = adata
         self.drug_feat_dict = drug_feat_dict
         self.x_ctl_all = adata.obsm['X_ctl']
@@ -13,6 +20,14 @@ class L1000Dataset(Dataset):
         self.pert_indices = adata.obs['pert_idx'].values
         self.doses = adata.obs['pert_dose'].values
         self.times = adata.obs['pert_time'].values
+        self.time_override = None
+        if time_override is not None:
+            self.time_override = np.asarray(time_override, dtype=float)
+            assert len(self.time_override) == adata.n_obs, "time_override length mismatch"
+        self.dose_override = None
+        if dose_override is not None:
+            self.dose_override = np.asarray(dose_override, dtype=float)
+            assert len(self.dose_override) == adata.n_obs, "dose_override length mismatch"
 
     def __len__(self):
         return self.adata.n_obs
@@ -29,7 +44,14 @@ class L1000Dataset(Dataset):
             if isinstance(v, str): return float(v.split(';')[0])
             return float(v)
 
-        dose, time = parse_val(self.doses[idx]), parse_val(self.times[idx])
+        if self.dose_override is not None:
+            dose = float(self.dose_override[idx])
+        else:
+            dose = parse_val(self.doses[idx])
+        if self.time_override is not None:
+            time = float(self.time_override[idx])
+        else:
+            time = parse_val(self.times[idx])
         return {
             'x0': torch.tensor(x0, dtype=torch.float32),
             'x_target': torch.tensor(x_target, dtype=torch.float32),
@@ -130,3 +152,31 @@ def load_l1000_mdmt(path, drug_feat_path, split_name='split_1', batch_size=64):
     val_loader = DataLoader(L1000Dataset(val_data, drug_feat_dict), batch_size=batch_size, shuffle=False)
     test_loader = DataLoader(L1000Dataset(test_data, drug_feat_dict), batch_size=batch_size, shuffle=False)
     return train_loader, val_loader, test_loader, adata.n_vars
+
+
+def load_l1000_splits_adata(path, drug_feat_path, split_name='split_1'):
+    """Like load_l1000_mdmt but returns the AnnData splits + drug dict so
+    experiment scripts can introspect per-sample time / dose / trajectory
+    metadata (needed for the time- and dose-generalization studies)."""
+    adata = sc.read_h5ad(path)
+    drug_feat_dict = np.load(drug_feat_path, allow_pickle=True).item()
+    train_data, val_data, test_data = get_data_splits(adata, split_name)
+    return train_data, val_data, test_data, drug_feat_dict, adata.n_vars
+
+
+def _parsed_times(adata):
+    """Per-obs perturbation time in hours, as a float numpy array."""
+    def parse_val(v):
+        if isinstance(v, str):
+            return float(v.split(';')[0])
+        return float(v)
+    return adata.obs['pert_time'].map(parse_val).astype(float).values
+
+
+def _parsed_doses(adata):
+    """Per-obs perturbation dose (raw units) as a float numpy array."""
+    def parse_val(v):
+        if isinstance(v, str):
+            return float(v.split(';')[0])
+        return float(v)
+    return adata.obs['pert_dose'].map(parse_val).astype(float).values

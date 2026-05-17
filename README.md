@@ -81,6 +81,35 @@ python scripts/reeval_5fold.py        # -> benchmarks/logs/SUMMARY_5fold_clean.m
 python scripts/reeval_sdst_5fold.py   # -> benchmarks/logs/SUMMARY_sdst_5fold_clean.md
 ```
 
+### Capability experiments (what static baselines structurally cannot do)
+These showcase VeloPert's continuous-time/dose ODE and interpretability.
+They each write a `SUMMARY_*.md` table under `benchmarks/logs/`.
+
+```bash
+# A1 — time extrapolation: hold a time point out, predict it.
+#   Baselines: NoChange(x0) and NearestSeenTime (the static-model ceiling).
+python main.py --mode train --split time_prognostic --device cuda:0   # train first
+python scripts/eval_time_extrapolation.py --split time_prognostic \
+       --ckpt saved_models/velopert_time_prognostic_best.pth
+
+# A2 — dose generalization: hold doses out, predict unseen doses.
+python main.py --mode train --split dose_extrap --device cuda:0
+python scripts/eval_dose_generalization.py --split dose_extrap \
+       --ckpt saved_models/velopert_dose_extrap_best.pth
+
+# C — ablations (ODE on/off, decoder time encoder, loss terms).
+python scripts/ablation.py --split split_1 --device cuda:0 --epochs 100
+
+# B — sci-Plex cross-dataset + unseen-drug (ood) generalization.
+python scripts/eval_sciplex.py --split sciplex_ood --device cuda:0
+
+# D — quantitative MoA recovery (Morgan vs VeloPert v0 / drug_embed).
+VELOPERT_CKPT=saved_models/velopert_split_1_best.pth python scripts/moa_quant.py
+```
+
+Ablation knobs are also exposed on the trainer:
+`python main.py --mode train --use_ode False --dec_time sincos --w_curv 0 --tag myablation`
+
 ### Inference (programmatic)
 ```python
 from velopert_models import VeloPert
