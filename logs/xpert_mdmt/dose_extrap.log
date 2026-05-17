@@ -111,3 +111,54 @@
 2026-05-17 11:55:56,723 - Epoch 66/80, Train Loss: 0.3759, Val MSE: 0.2949
 2026-05-17 12:00:21,438 - Epoch 67/80, Train Loss: 0.3748, Val MSE: 0.2860
 2026-05-17 12:00:21,688 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_dose_extrap_best.pth
+2026-05-17 12:04:46,910 - Epoch 68/80, Train Loss: 0.3732, Val MSE: 0.2867
+2026-05-17 12:09:12,549 - Epoch 69/80, Train Loss: 0.3715, Val MSE: 0.2846
+2026-05-17 12:09:12,803 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_dose_extrap_best.pth
+2026-05-17 12:13:39,296 - Epoch 70/80, Train Loss: 0.3701, Val MSE: 0.2867
+2026-05-17 12:18:03,860 - Epoch 71/80, Train Loss: 0.3685, Val MSE: 0.2825
+2026-05-17 12:18:04,123 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_dose_extrap_best.pth
+2026-05-17 12:22:29,761 - Epoch 72/80, Train Loss: 0.3669, Val MSE: 0.2912
+2026-05-17 12:26:54,088 - Epoch 73/80, Train Loss: 0.3656, Val MSE: 0.2805
+2026-05-17 12:26:54,343 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_dose_extrap_best.pth
+2026-05-17 12:31:19,654 - Epoch 74/80, Train Loss: 0.3644, Val MSE: 0.2774
+2026-05-17 12:31:19,983 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_dose_extrap_best.pth
+2026-05-17 12:35:31,210 - Epoch 75/80, Train Loss: 0.3630, Val MSE: 0.2827
+2026-05-17 12:39:57,764 - Epoch 76/80, Train Loss: 0.3618, Val MSE: 0.2863
+2026-05-17 12:44:22,375 - Epoch 77/80, Train Loss: 0.3598, Val MSE: 0.2784
+2026-05-17 12:48:46,794 - Epoch 78/80, Train Loss: 0.3587, Val MSE: 0.2867
+2026-05-17 12:53:11,763 - Epoch 79/80, Train Loss: 0.3571, Val MSE: 0.2748
+2026-05-17 12:53:11,984 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_dose_extrap_best.pth
+2026-05-17 12:57:37,418 - Epoch 80/80, Train Loss: 0.3560, Val MSE: 0.2757
+2026-05-17 12:57:37,418 - Starting final evaluation...
+2026-05-17 12:59:44,062 - 
+XPert Final Test Results on dose_extrap:
+2026-05-17 12:59:44,063 - MSE: 0.3300
+2026-05-17 12:59:44,063 - RMSE: 0.5740
+2026-05-17 12:59:44,063 - MAE: 0.3750
+2026-05-17 12:59:44,063 - Pearson: 0.9670
+2026-05-17 12:59:44,063 - Spearman: 0.9640
+2026-05-17 12:59:44,063 - Precision@10 Positive: 0.9940
+2026-05-17 12:59:44,063 - Precision@10 Negative: 0.9820
+2026-05-17 12:59:44,063 - Precision@20 Positive: 0.9890
+2026-05-17 12:59:44,063 - Precision@20 Negative: 0.9740
+2026-05-17 12:59:44,063 - Precision@50 Positive: 0.9720
+2026-05-17 12:59:44,063 - Precision@50 Negative: 0.9500
+2026-05-17 12:59:44,063 - Precision@100 Positive: 0.8660
+2026-05-17 12:59:44,063 - Precision@100 Negative: 0.8480
+2026-05-17 12:59:44,063 - MSE_deg: 0.3300
+2026-05-17 12:59:44,063 - RMSE_deg: 0.5740
+2026-05-17 12:59:44,063 - MAE_deg: 0.3750
+2026-05-17 12:59:44,063 - Pearson_deg: 0.4010
+2026-05-17 12:59:44,063 - Spearman_deg: 0.3200
+2026-05-17 12:59:44,063 - Precision@10 Positive_deg: 0.5630
+2026-05-17 12:59:44,063 - Precision@10 Negative_deg: 0.5540
+2026-05-17 12:59:44,063 - Precision@20 Positive_deg: 0.4820
+2026-05-17 12:59:44,063 - Precision@20 Negative_deg: 0.4790
+2026-05-17 12:59:44,063 - Precision@50 Positive_deg: 0.3730
+2026-05-17 12:59:44,063 - Precision@50 Negative_deg: 0.3740
+2026-05-17 12:59:44,063 - Precision@100 Positive_deg: 0.2960
+2026-05-17 12:59:44,063 - Precision@100 Negative_deg: 0.2980
+2026-05-17 12:59:44,063 - R2: 0.9333
+2026-05-17 12:59:44,063 - R2_deg: 0.2465
+2026-05-17 12:59:44,063 - MMD: 0.0080
+2026-05-17 12:59:44,063 - Wasserstein: 0.0843
