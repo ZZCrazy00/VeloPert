@@ -75,6 +75,22 @@ def get_data_splits(adata, split_name):
     if 'parsed_time' not in adata.obs:
         adata.obs['parsed_time'] = adata.obs['pert_time'].apply(parse_val).astype(float)
 
+    if split_name == 'time_extrap_clean':
+        # Clean leave-LAST-timepoint-out: keep ONLY trajectories that contain
+        # all 3 measured time points {3,6,24}. Train on the two earliest
+        # ({3,6}), test on the latest (24h) only. This guarantees
+        # seen=[3,6], held-out=[24] with NO time leakage (the contamination
+        # in `time_prognostic`, where 2-timepoint trajectories put 6h in
+        # both train and test).
+        adata.obs['traj_id'] = adata.obs['pert_id'].astype(str) + "_" + adata.obs['parsed_dose'].astype(str)
+        n_times = adata.obs.groupby('traj_id')['parsed_time'].transform('nunique')
+        adata = adata[n_times >= 3].copy()
+        tmax = adata.obs.groupby('traj_id')['parsed_time'].transform('max')
+        train_idx = (adata.obs['parsed_time'] < tmax).values
+        test_idx = (adata.obs['parsed_time'] == tmax).values
+        val_idx = test_idx
+        return adata[train_idx], adata[val_idx], adata[test_idx]
+
     if split_name.startswith('time_prognostic') or split_name == 'time_diagnostic':
         # Trajectory identification: pert_id + dose
         adata.obs['traj_id'] = adata.obs['pert_id'].astype(str) + "_" + adata.obs['parsed_dose'].astype(str)

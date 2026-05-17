@@ -83,13 +83,19 @@ def panel(P, T, X, device):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="time_prognostic",
-                    choices=["time_prognostic", "time_diagnostic"])
+    ap.add_argument("--split", default="time_extrap_clean",
+                    choices=["time_extrap_clean", "time_prognostic", "time_diagnostic"])
     ap.add_argument("--data_path", default=DEFAULT_DATA)
     ap.add_argument("--drug_feat_path", default=DEFAULT_MORGAN)
     ap.add_argument("--ckpt", default="saved_models/velopert_time_prognostic_best.pth")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--batch_size", type=int, default=256)
+    ap.add_argument("--signal_quantile", type=float, default=0.5,
+                    help="also report metrics on the high-signal subset: "
+                         "test samples whose true |x_target-x0| L2 norm is in "
+                         "the top (1-q) fraction. 'predict control' wins on "
+                         "low-signal samples, so this isolates whether the "
+                         "model predicts real perturbations.")
     args = ap.parse_args()
 
     device = torch.device(args.device if torch.cuda.is_available() else "cpu")
@@ -130,10 +136,24 @@ def main():
     P_t, T, X = collect(model, loader_true, device)
     P_n, _, _ = collect(model, loader_near, device)
 
+    # high-signal mask: samples with a genuine perturbation to predict
+    true_delta = (T - X).norm(dim=-1)
+    thr = torch.quantile(true_delta, args.signal_quantile)
+    hs = true_delta >= thr
+    n_hs = int(hs.sum())
+    print(f"\nHigh-signal subset: {n_hs}/{len(true_delta)} samples "
+          f"(true |delta| >= q{args.signal_quantile:.2f} = {thr.item():.3f})")
+
+    def both(P):
+        return {
+            "all": panel(P, T, X, device),
+            "highsig": panel(P[hs], T[hs], X[hs], device),
+        }
+
     results = {
-        "VeloPert @ true-t (ours)": panel(P_t, T, X, device),
-        "NearestSeenTime (static ceiling)": panel(P_n, T, X, device),
-        "NoChange (x0)": panel(X, T, X, device),
+        "VeloPert @ true-t (ours)": both(P_t),
+        "NearestSeenTime (static ceiling)": both(P_n),
+        "NoChange (x0)": both(X),
     }
 
     tc = aggregate_trajectory_consistency(
@@ -142,11 +162,14 @@ def main():
           f"smoothness={tc['smoothness']:.4g}  monotone_frac={tc['monotone_frac']:.3f}")
 
     cols = ["MSE", "R2", "R2_deg", "Pearson", "Pearson_deg", "Spearman_deg", "MMD", "Wasserstein"]
-    print("\n=== Time extrapolation: {} ===".format(args.split))
-    hdr = f"{'Method':<34} " + " ".join(f"{c:>12}" for c in cols)
-    print(hdr); print("-" * len(hdr))
-    for name, mm in results.items():
-        print(f"{name:<34} " + " ".join(f"{mm.get(c, float('nan')):>12.4f}" for c in cols))
+    for sub, title in [("all", "ALL test samples"),
+                       (f"highsig", f"HIGH-SIGNAL (top {1-args.signal_quantile:.0%}, n={n_hs})")]:
+        print(f"\n=== Time extrapolation: {args.split} — {title} ===")
+        hdr = f"{'Method':<34} " + " ".join(f"{c:>12}" for c in cols)
+        print(hdr); print("-" * len(hdr))
+        for name, mm in results.items():
+            print(f"{name:<34} " +
+                  " ".join(f"{mm[sub].get(c, float('nan')):>12.4f}" for c in cols))
 
     os.makedirs("benchmarks/logs", exist_ok=True)
     out = f"benchmarks/logs/SUMMARY_time_extrapolation_{args.split}.md"
@@ -154,11 +177,17 @@ def main():
         f.write(f"# Time extrapolation — {args.split}\n\n")
         f.write(f"Seen times (h): {sorted(map(float, seen))} — "
                 f"held-out (h): {sorted(map(float, held))}\n\n")
-        f.write("| Method | " + " | ".join(cols) + " |\n")
-        f.write("|" + "---|" * (len(cols) + 1) + "\n")
-        for name, mm in results.items():
-            f.write(f"| {name} | " + " | ".join(f"{mm.get(c, float('nan')):.4f}" for c in cols) + " |\n")
-        f.write(f"\nVeloPert trajectory consistency (1h–24h grid): "
+        for sub, title in [("all", "All test samples"),
+                           ("highsig", f"High-signal subset (top "
+                            f"{1-args.signal_quantile:.0%}, n={n_hs})")]:
+            f.write(f"## {title}\n\n")
+            f.write("| Method | " + " | ".join(cols) + " |\n")
+            f.write("|" + "---|" * (len(cols) + 1) + "\n")
+            for name, mm in results.items():
+                f.write(f"| {name} | " +
+                        " | ".join(f"{mm[sub].get(c, float('nan')):.4f}" for c in cols) + " |\n")
+            f.write("\n")
+        f.write(f"VeloPert trajectory consistency (1h–24h grid): "
                 f"smoothness={tc['smoothness']:.4g}, "
                 f"monotone_frac={tc['monotone_frac']:.3f}\n")
     print(f"\n  -> {out}")
