@@ -1,0 +1,15 @@
+# Large data and model artifacts (kept local only)
+data/
+saved_models/
+*.h5ad
+*.pth
+*.npy
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Archives
+*.tar.gz

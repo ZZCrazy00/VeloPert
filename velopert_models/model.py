@@ -1,0 +1,159 @@
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torchdiffeq import odeint
+import numpy as np
+
+class TimeEncoder(nn.Module):
+    """
+    Encodes scalar time t using log-transform and sine/cosine basis functions.
+    This helps the ODE capture different scales of dynamics (e.g., fast early response).
+    """
+    def __init__(self, embed_dim=16):
+        super().__init__()
+        self.embed_dim = embed_dim
+        # Frequencies for sine/cosine basis
+        self.frequencies = nn.Parameter(torch.pow(2.0, torch.arange(embed_dim // 2).float()), requires_grad=False)
+
+    def forward(self, t):
+        # t is a scalar or [batch, 1]
+        t = t.view(-1, 1)
+        # Log transform to handle "early fast, late slow" dynamics
+        t_log = torch.log1p(t)
+        
+        # Sine and Cosine mappings
+        args = t_log * self.frequencies * np.pi
+        t_embed = torch.cat([torch.sin(args), torch.cos(args)], dim=-1)
+        return t_embed
+
+class ModulatedLinear(nn.Module):
+    def __init__(self, in_features, out_features, cond_dim):
+        super().__init__()
+        self.linear = nn.Linear(in_features, out_features)
+        self.modulation = nn.Linear(cond_dim, out_features * 2)
+        
+    def forward(self, x, cond):
+        out = self.linear(x)
+        mod = self.modulation(cond)
+        gamma, beta = torch.chunk(mod, 2, dim=-1)
+        return out * (1 + torch.tanh(gamma)) + beta
+
+class ODEFunc(nn.Module):
+    def __init__(self, latent_dim, drug_dim, time_embed_dim=16, max_velocity=10.0):
+        super(ODEFunc, self).__init__()
+        self.max_velocity = max_velocity
+        self.time_encoder = TimeEncoder(embed_dim=time_embed_dim)
+        
+        # Cell intrinsic dynamics depends on latent z and encoded time t
+        self.cell_net = nn.Sequential(
+            nn.Linear(latent_dim + time_embed_dim, 512),
+            nn.LayerNorm(512),
+            nn.ELU(),
+            nn.Linear(512, 512),
+            nn.LayerNorm(512),
+            nn.ELU(),
+            nn.Linear(512, latent_dim)
+        )
+        self.modulation = nn.Linear(drug_dim, latent_dim * 2)
+
+    def forward(self, t, z, drug_embed):
+        # 1. Encode Time
+        t_embed = self.time_encoder(t.to(z.device)).expand(z.shape[0], -1)
+        
+        # 2. Dynamics with Time Context
+        v = self.cell_net(torch.cat([z, t_embed], dim=-1))
+        
+        # 3. Drug Modulation
+        mod = self.modulation(drug_embed)
+        gamma, beta = torch.chunk(mod, 2, dim=-1)
+        v_mod = v * (1 + torch.tanh(gamma)) + beta
+        
+        return torch.tanh(v_mod / self.max_velocity) * self.max_velocity
+
+class ModulatedDrugEncoder(nn.Module):
+    def __init__(self, drug_feat_dim, drug_dim, cond_dim=1):
+        super().__init__()
+        self.layer1 = ModulatedLinear(drug_feat_dim, 512, cond_dim)
+        self.layer2 = ModulatedLinear(512, drug_dim, cond_dim)
+        
+    def forward(self, drug_feat, dose):
+        x = F.relu(self.layer1(drug_feat, dose))
+        return self.layer2(x, dose)
+
+class SmoothTimeEncoder(nn.Module):
+    """Tiny MLP: scalar t -> smooth low-dim embedding.
+
+    A ReLU MLP is C^0 smooth in t, so the decoder gets a smooth time signal
+    and stays well-behaved at time points between the observed anchors
+    (a high-frequency sin/cos encoder memorized the few anchor times and
+    produced oscillating predictions in between).
+    """
+    def __init__(self, out_dim=16, hidden=32):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(1, hidden),
+            nn.ReLU(),
+            nn.Linear(hidden, out_dim),
+        )
+
+    def forward(self, t):
+        return self.net(t.view(-1, 1))
+
+
+class VeloPert(nn.Module):
+    def __init__(self, gene_num, latent_dim=256, drug_feat_dim=1024, drug_dim=128,
+                 x0_dim=64, time_embed_dim=16):
+        super().__init__()
+        self.encoder = nn.Sequential(
+            nn.Linear(gene_num, 1024),
+            nn.LayerNorm(1024),
+            nn.ReLU(),
+            nn.Linear(1024, latent_dim),
+        )
+        self.drug_encoder = ModulatedDrugEncoder(drug_feat_dim, drug_dim, cond_dim=1)
+        self.odefunc = ODEFunc(latent_dim, drug_dim, time_embed_dim=time_embed_dim)
+
+        # Learnable smooth time embedding feeding the decoder.
+        self.dec_time_encoder = SmoothTimeEncoder(out_dim=time_embed_dim, hidden=32)
+
+        self.x0_projector = nn.Sequential(
+            nn.Linear(gene_num, x0_dim),
+            nn.LayerNorm(x0_dim),
+            nn.ReLU(),
+        )
+        self.decoder = nn.Sequential(
+            nn.Linear(latent_dim + x0_dim + time_embed_dim, 1024),
+            nn.LayerNorm(1024),
+            nn.ReLU(),
+            nn.Linear(1024, gene_num),
+        )
+
+    def forward(self, x0, drug_feat, dose, t, return_path=False):
+        z0 = self.encoder(x0)
+        drug_embed = self.drug_encoder(drug_feat, dose)
+
+        def odefunc_wrapped(tau, z):
+            return self.odefunc(tau, z, drug_embed)
+
+        t_max = t.max().item()
+        t_eval = torch.cat([torch.tensor([0.0], device=x0.device), t.flatten()]).unique().sort()[0]
+        if self.training:
+            t_extra = torch.linspace(0, t_max, 5).to(x0.device)
+            t_eval = torch.cat([t_eval, t_extra]).unique().sort()[0]
+
+        zt_all = odeint(odefunc_wrapped, z0, t_eval, method="rk4", options={"step_size": 0.1})
+
+        idx_t = torch.searchsorted(t_eval, t.flatten())
+        z_final = zt_all[idx_t, torch.arange(x0.shape[0]), :]
+
+        # smooth, low-frequency time embedding for the decoder
+        t_e = self.dec_time_encoder(t)
+
+        x0_proj = self.x0_projector(x0)
+        x_pred = self.decoder(torch.cat([z_final, x0_proj, t_e], dim=-1))
+
+        v0 = self.odefunc(torch.tensor(0.0).to(x0.device), z0, drug_embed)
+
+        if return_path:
+            return x_pred, v0, zt_all, t_eval, drug_embed
+        return x_pred, v0, None

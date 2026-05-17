@@ -1,0 +1,37 @@
+/home/zhouzhecheng_cluster/anaconda3/envs/xpert/lib/python3.9/site-packages/torch/cuda/__init__.py:51: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/zhouzhecheng_cluster/anaconda3/envs/xpert/lib/python3.9/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+/home/zhouzhecheng_cluster/anaconda3/envs/xpert/lib/python3.9/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+/home/zhouzhecheng_cluster/anaconda3/envs/xpert/lib/python3.9/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+/home/zhouzhecheng_cluster/project/VeloPert/scripts/make_moa_figure_v3.py:182: MatplotlibDeprecationWarning: The get_cmap function was deprecated in Matplotlib 3.7 and will be removed in 3.11. Use ``matplotlib.colormaps[name]`` or ``matplotlib.colormaps.get_cmap()`` or ``pyplot.get_cmap()`` instead.
+  cmap = plt.cm.get_cmap("tab20", len(top_moas))
+/home/zhouzhecheng_cluster/project/VeloPert/scripts/make_moa_figure_v3.py:203: MatplotlibDeprecationWarning: The get_cmap function was deprecated in Matplotlib 3.7 and will be removed in 3.11. Use ``matplotlib.colormaps[name]`` or ``matplotlib.colormaps.get_cmap()`` or ``pyplot.get_cmap()`` instead.
+  focus_cmap = plt.cm.get_cmap("Set1", len(focus_moas))
+Device: cuda:0
+Loading data + v3 model (ckpt: /home/zhouzhecheng_cluster/project/VeloPert/saved_models/velopert_v3_split_1_best.pth)…
+Computing v_0 / drug_embed per sample…
+  → 432 drugs across 27 MoAs
+
+=== MoA recovery (v3 model) ===
+  Morgan_FP                 dim=1024  knn-5=0.310  ARI=0.024  NMI=0.376  (random=0.037)
+  HG_pretrained             dim= 256  knn-5=0.618  ARI=0.192  NMI=0.554  (random=0.037)
+  VeloPertV3_drug_embed     dim= 128  knn-5=0.368  ARI=0.080  NMI=0.415  (random=0.037)
+  VeloPertV3_v0             dim= 256  knn-5=0.364  ARI=0.088  NMI=0.421  (random=0.037)
+  HG+v_0                    dim= 512  knn-5=0.528  ARI=0.178  NMI=0.546  (random=0.037)
+
+  → moa_recovery_v3.csv
+
+UMAP figures (3-panel)…
+  → /home/zhouzhecheng_cluster/project/VeloPert/benchmarks/figures/fig_moa_comparison_v3.png
+  → /home/zhouzhecheng_cluster/project/VeloPert/benchmarks/figures/fig_moa_zoom_v3.png
+Per-MoA purity bar chart…
+  → /home/zhouzhecheng_cluster/project/VeloPert/benchmarks/figures/fig_moa_purity_v3.png
+
+Overall avg purity (k=5):
+  Morgan FP         : 0.286
+  HG pretrained     : 0.548
+  drug_embed        : 0.349
+  VeloPert v3 v_0   : 0.344

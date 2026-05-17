@@ -1,0 +1,218 @@
+/home/zhouzhecheng_cluster/anaconda3/envs/xpert/lib/python3.9/site-packages/torch/cuda/__init__.py:51: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Epoch [1/1000], Loss: 64.5848, Val MSE: 0.8620, Dir: 0.0
+Epoch [2/1000], Loss: 3.5559, Val MSE: 0.4438, Dir: 0.0
+Epoch [3/1000], Loss: 2.3728, Val MSE: 0.3595, Dir: 0.0
+Epoch [4/1000], Loss: 2.0248, Val MSE: 0.3261, Dir: 0.0
+Epoch [5/1000], Loss: 1.8492, Val MSE: 0.3038, Dir: 0.0
+Epoch [6/1000], Loss: 2.1823, Val MSE: 0.2827, Dir: 1.0
+Epoch [7/1000], Loss: 2.0998, Val MSE: 0.2789, Dir: 1.0
+Epoch [8/1000], Loss: 2.0341, Val MSE: 0.2689, Dir: 1.0
+Epoch [9/1000], Loss: 1.9802, Val MSE: 0.2642, Dir: 1.0
+Epoch [10/1000], Loss: 1.9384, Val MSE: 0.2592, Dir: 1.0
+Epoch [11/1000], Loss: 1.9016, Val MSE: 0.2555, Dir: 1.0
+Epoch [12/1000], Loss: 1.8684, Val MSE: 0.2511, Dir: 1.0
+Epoch [13/1000], Loss: 1.8405, Val MSE: 0.2456, Dir: 1.0
+Epoch [14/1000], Loss: 1.8149, Val MSE: 0.2429, Dir: 1.0
+Epoch [15/1000], Loss: 1.7902, Val MSE: 0.2400, Dir: 1.0
+Epoch [16/1000], Loss: 1.7713, Val MSE: 0.2387, Dir: 1.0
+Epoch [17/1000], Loss: 1.7538, Val MSE: 0.2375, Dir: 1.0
+Epoch [18/1000], Loss: 1.7386, Val MSE: 0.2381, Dir: 1.0
+Epoch [19/1000], Loss: 1.7231, Val MSE: 0.2353, Dir: 1.0
+Epoch [20/1000], Loss: 1.7097, Val MSE: 0.2324, Dir: 1.0
+Epoch [21/1000], Loss: 1.6941, Val MSE: 0.2312, Dir: 1.0
+Epoch [22/1000], Loss: 1.6833, Val MSE: 0.2299, Dir: 1.0
+Epoch [23/1000], Loss: 1.6714, Val MSE: 0.2330, Dir: 1.0
+Epoch [24/1000], Loss: 1.6628, Val MSE: 0.2271, Dir: 1.0
+Epoch [25/1000], Loss: 1.6520, Val MSE: 0.2297, Dir: 1.0
+Epoch [26/1000], Loss: 1.6428, Val MSE: 0.2257, Dir: 1.0
+Epoch [27/1000], Loss: 1.6345, Val MSE: 0.2261, Dir: 1.0
+Epoch [28/1000], Loss: 1.6253, Val MSE: 0.2260, Dir: 1.0
+Epoch [29/1000], Loss: 1.6185, Val MSE: 0.2251, Dir: 1.0
+Epoch [30/1000], Loss: 1.6117, Val MSE: 0.2217, Dir: 1.0
+Epoch [31/1000], Loss: 1.6054, Val MSE: 0.2211, Dir: 1.0
+Epoch [32/1000], Loss: 1.5971, Val MSE: 0.2208, Dir: 1.0
+Epoch [33/1000], Loss: 1.5920, Val MSE: 0.2205, Dir: 1.0
+Epoch [34/1000], Loss: 1.5870, Val MSE: 0.2232, Dir: 1.0
+Epoch [35/1000], Loss: 1.5805, Val MSE: 0.2204, Dir: 1.0
+Epoch [36/1000], Loss: 1.5755, Val MSE: 0.2196, Dir: 1.0
+Epoch [37/1000], Loss: 1.5689, Val MSE: 0.2217, Dir: 1.0
+Epoch [38/1000], Loss: 1.5642, Val MSE: 0.2218, Dir: 1.0
+Epoch [39/1000], Loss: 1.5602, Val MSE: 0.2200, Dir: 1.0
+Epoch [40/1000], Loss: 1.5545, Val MSE: 0.2183, Dir: 1.0
+Epoch [41/1000], Loss: 1.5493, Val MSE: 0.2206, Dir: 1.0
+Epoch [42/1000], Loss: 1.5445, Val MSE: 0.2169, Dir: 1.0
+Epoch [43/1000], Loss: 1.5400, Val MSE: 0.2177, Dir: 1.0
+Epoch [44/1000], Loss: 1.5362, Val MSE: 0.2174, Dir: 1.0
+Epoch [45/1000], Loss: 1.5317, Val MSE: 0.2164, Dir: 1.0
+Epoch [46/1000], Loss: 1.5269, Val MSE: 0.2141, Dir: 1.0
+Epoch [47/1000], Loss: 1.5228, Val MSE: 0.2164, Dir: 1.0
+Epoch [48/1000], Loss: 1.5189, Val MSE: 0.2143, Dir: 1.0
+Epoch [49/1000], Loss: 1.5160, Val MSE: 0.2144, Dir: 1.0
+Epoch [50/1000], Loss: 1.5116, Val MSE: 0.2144, Dir: 1.0
+Epoch [51/1000], Loss: 1.5064, Val MSE: 0.2151, Dir: 1.0
+Epoch [52/1000], Loss: 1.5039, Val MSE: 0.2131, Dir: 1.0
+Epoch [53/1000], Loss: 1.4989, Val MSE: 0.2141, Dir: 1.0
+Epoch [54/1000], Loss: 1.4971, Val MSE: 0.2144, Dir: 1.0
+Epoch [55/1000], Loss: 1.4925, Val MSE: 0.2121, Dir: 1.0
+Epoch [56/1000], Loss: 1.4906, Val MSE: 0.2127, Dir: 1.0
+Epoch [57/1000], Loss: 1.4866, Val MSE: 0.2143, Dir: 1.0
+Epoch [58/1000], Loss: 1.4833, Val MSE: 0.2114, Dir: 1.0
+Epoch [59/1000], Loss: 1.4782, Val MSE: 0.2115, Dir: 1.0
+Epoch [60/1000], Loss: 1.4748, Val MSE: 0.2102, Dir: 1.0
+Epoch [61/1000], Loss: 1.4720, Val MSE: 0.2101, Dir: 1.0
+Epoch [62/1000], Loss: 1.4680, Val MSE: 0.2112, Dir: 1.0
+Epoch [63/1000], Loss: 1.4646, Val MSE: 0.2100, Dir: 1.0
+Epoch [64/1000], Loss: 1.4625, Val MSE: 0.2096, Dir: 1.0
+Epoch [65/1000], Loss: 1.4600, Val MSE: 0.2120, Dir: 1.0
+Epoch [66/1000], Loss: 1.4559, Val MSE: 0.2105, Dir: 1.0
+Epoch [67/1000], Loss: 1.4514, Val MSE: 0.2114, Dir: 1.0
+Epoch [68/1000], Loss: 1.4498, Val MSE: 0.2100, Dir: 1.0
+Epoch [69/1000], Loss: 1.4472, Val MSE: 0.2093, Dir: 1.0
+Epoch [70/1000], Loss: 1.4457, Val MSE: 0.2093, Dir: 1.0
+Epoch [71/1000], Loss: 1.4416, Val MSE: 0.2094, Dir: 1.0
+Epoch [72/1000], Loss: 1.4389, Val MSE: 0.2083, Dir: 1.0
+Epoch [73/1000], Loss: 1.4353, Val MSE: 0.2083, Dir: 1.0
+Epoch [74/1000], Loss: 1.4330, Val MSE: 0.2084, Dir: 1.0
+Epoch [75/1000], Loss: 1.4305, Val MSE: 0.2079, Dir: 1.0
+Epoch [76/1000], Loss: 1.4271, Val MSE: 0.2070, Dir: 1.0
+Epoch [77/1000], Loss: 1.4248, Val MSE: 0.2079, Dir: 1.0
+Epoch [78/1000], Loss: 1.4226, Val MSE: 0.2079, Dir: 1.0
+Epoch [79/1000], Loss: 1.4197, Val MSE: 0.2077, Dir: 1.0
+Epoch [80/1000], Loss: 1.4184, Val MSE: 0.2076, Dir: 1.0
+Epoch [81/1000], Loss: 1.4150, Val MSE: 0.2065, Dir: 1.0
+Epoch [82/1000], Loss: 1.4130, Val MSE: 0.2047, Dir: 1.0
+Epoch [83/1000], Loss: 1.4108, Val MSE: 0.2087, Dir: 1.0
+Epoch [84/1000], Loss: 1.4085, Val MSE: 0.2070, Dir: 1.0
+Epoch [85/1000], Loss: 1.4064, Val MSE: 0.2087, Dir: 1.0
+Epoch [86/1000], Loss: 1.4051, Val MSE: 0.2057, Dir: 1.0
+Epoch [87/1000], Loss: 1.4008, Val MSE: 0.2062, Dir: 1.0
+Epoch [88/1000], Loss: 1.3995, Val MSE: 0.2054, Dir: 1.0
+Epoch [89/1000], Loss: 1.3968, Val MSE: 0.2047, Dir: 1.0
+Epoch [90/1000], Loss: 1.3956, Val MSE: 0.2071, Dir: 1.0
+Epoch [91/1000], Loss: 1.3931, Val MSE: 0.2056, Dir: 1.0
+Epoch [92/1000], Loss: 1.3914, Val MSE: 0.2043, Dir: 1.0
+Epoch [93/1000], Loss: 1.3889, Val MSE: 0.2045, Dir: 1.0
+Epoch [94/1000], Loss: 1.3868, Val MSE: 0.2064, Dir: 1.0
+Epoch [95/1000], Loss: 1.3843, Val MSE: 0.2058, Dir: 1.0
+Epoch [96/1000], Loss: 1.3829, Val MSE: 0.2055, Dir: 1.0
+Epoch [97/1000], Loss: 1.3805, Val MSE: 0.2055, Dir: 1.0
+Epoch [98/1000], Loss: 1.3789, Val MSE: 0.2058, Dir: 1.0
+Epoch [99/1000], Loss: 1.3771, Val MSE: 0.2050, Dir: 1.0
+Epoch [100/1000], Loss: 1.3754, Val MSE: 0.2058, Dir: 1.0
+Epoch [101/1000], Loss: 1.3731, Val MSE: 0.2040, Dir: 1.0
+Epoch [102/1000], Loss: 1.3706, Val MSE: 0.2041, Dir: 1.0
+Epoch [103/1000], Loss: 1.3694, Val MSE: 0.2046, Dir: 1.0
+Epoch [104/1000], Loss: 1.3675, Val MSE: 0.2050, Dir: 1.0
+Epoch [105/1000], Loss: 1.3662, Val MSE: 0.2038, Dir: 1.0
+Epoch [106/1000], Loss: 1.3637, Val MSE: 0.2051, Dir: 1.0
+Epoch [107/1000], Loss: 1.3634, Val MSE: 0.2053, Dir: 1.0
+Epoch [108/1000], Loss: 1.3600, Val MSE: 0.2035, Dir: 1.0
+Epoch [109/1000], Loss: 1.3583, Val MSE: 0.2034, Dir: 1.0
+Epoch [110/1000], Loss: 1.3561, Val MSE: 0.2046, Dir: 1.0
+Epoch [111/1000], Loss: 1.3548, Val MSE: 0.2028, Dir: 1.0
+Epoch [112/1000], Loss: 1.3529, Val MSE: 0.2040, Dir: 1.0
+Epoch [113/1000], Loss: 1.3515, Val MSE: 0.2032, Dir: 1.0
+Epoch [114/1000], Loss: 1.3483, Val MSE: 0.2028, Dir: 1.0
+Epoch [115/1000], Loss: 1.3479, Val MSE: 0.2033, Dir: 1.0
+Epoch [116/1000], Loss: 1.3459, Val MSE: 0.2027, Dir: 1.0
+Epoch [117/1000], Loss: 1.3447, Val MSE: 0.2045, Dir: 1.0
+Epoch [118/1000], Loss: 1.3435, Val MSE: 0.2031, Dir: 1.0
+Epoch [119/1000], Loss: 1.3415, Val MSE: 0.2025, Dir: 1.0
+Epoch [120/1000], Loss: 1.3402, Val MSE: 0.2027, Dir: 1.0
+Epoch [121/1000], Loss: 1.3388, Val MSE: 0.2031, Dir: 1.0
+Epoch [122/1000], Loss: 1.3363, Val MSE: 0.2050, Dir: 1.0
+Epoch [123/1000], Loss: 1.3350, Val MSE: 0.2038, Dir: 1.0
+Epoch [124/1000], Loss: 1.3335, Val MSE: 0.2026, Dir: 1.0
+Epoch [125/1000], Loss: 1.3330, Val MSE: 0.2039, Dir: 1.0
+Epoch [126/1000], Loss: 1.3308, Val MSE: 0.2011, Dir: 1.0
+Epoch [127/1000], Loss: 1.3299, Val MSE: 0.2026, Dir: 1.0
+Epoch [128/1000], Loss: 1.3269, Val MSE: 0.2029, Dir: 1.0
+Epoch [129/1000], Loss: 1.3262, Val MSE: 0.2031, Dir: 1.0
+Epoch [130/1000], Loss: 1.3247, Val MSE: 0.2018, Dir: 1.0
+Epoch [131/1000], Loss: 1.3227, Val MSE: 0.2015, Dir: 1.0
+Epoch [132/1000], Loss: 1.3211, Val MSE: 0.2019, Dir: 1.0
+Epoch [133/1000], Loss: 1.3194, Val MSE: 0.2021, Dir: 1.0
+Epoch [134/1000], Loss: 1.3189, Val MSE: 0.2019, Dir: 1.0
+Epoch [135/1000], Loss: 1.3173, Val MSE: 0.2017, Dir: 1.0
+Epoch [136/1000], Loss: 1.3156, Val MSE: 0.2026, Dir: 1.0
+Epoch [137/1000], Loss: 1.3149, Val MSE: 0.2014, Dir: 1.0
+Epoch [138/1000], Loss: 1.3137, Val MSE: 0.2024, Dir: 1.0
+Epoch [139/1000], Loss: 1.3123, Val MSE: 0.2013, Dir: 1.0
+Epoch [140/1000], Loss: 1.3113, Val MSE: 0.2030, Dir: 1.0
+Epoch [141/1000], Loss: 1.3085, Val MSE: 0.2016, Dir: 1.0
+Epoch [142/1000], Loss: 1.3076, Val MSE: 0.2021, Dir: 1.0
+Epoch [143/1000], Loss: 1.3072, Val MSE: 0.2018, Dir: 1.0
+Epoch [144/1000], Loss: 1.3050, Val MSE: 0.2010, Dir: 1.0
+Epoch [145/1000], Loss: 1.3038, Val MSE: 0.2006, Dir: 1.0
+Epoch [146/1000], Loss: 1.3031, Val MSE: 0.2027, Dir: 1.0
+Epoch [147/1000], Loss: 1.3015, Val MSE: 0.2013, Dir: 1.0
+Epoch [148/1000], Loss: 1.3001, Val MSE: 0.2017, Dir: 1.0
+Epoch [149/1000], Loss: 1.2982, Val MSE: 0.2015, Dir: 1.0
+Epoch [150/1000], Loss: 1.2975, Val MSE: 0.2012, Dir: 1.0
+Epoch [151/1000], Loss: 1.2965, Val MSE: 0.2011, Dir: 1.0
+Epoch [152/1000], Loss: 1.2949, Val MSE: 0.2013, Dir: 1.0
+Epoch [153/1000], Loss: 1.2938, Val MSE: 0.2023, Dir: 1.0
+Epoch [154/1000], Loss: 1.2931, Val MSE: 0.2010, Dir: 1.0
+Epoch [155/1000], Loss: 1.2924, Val MSE: 0.2006, Dir: 1.0
+Epoch [156/1000], Loss: 1.2895, Val MSE: 0.2014, Dir: 1.0
+Epoch [157/1000], Loss: 1.2900, Val MSE: 0.2014, Dir: 1.0
+Epoch [158/1000], Loss: 1.2875, Val MSE: 0.1999, Dir: 1.0
+Epoch [159/1000], Loss: 1.2868, Val MSE: 0.2012, Dir: 1.0
+Epoch [160/1000], Loss: 1.2853, Val MSE: 0.2003, Dir: 1.0
+Epoch [161/1000], Loss: 1.2837, Val MSE: 0.2012, Dir: 1.0
+Epoch [162/1000], Loss: 1.2825, Val MSE: 0.2008, Dir: 1.0
+Epoch [163/1000], Loss: 1.2826, Val MSE: 0.2002, Dir: 1.0
+Epoch [164/1000], Loss: 1.2805, Val MSE: 0.2004, Dir: 1.0
+Epoch [165/1000], Loss: 1.2797, Val MSE: 0.1996, Dir: 1.0
+Epoch [166/1000], Loss: 1.2793, Val MSE: 0.2015, Dir: 1.0
+Epoch [167/1000], Loss: 1.2774, Val MSE: 0.1997, Dir: 1.0
+Epoch [168/1000], Loss: 1.2769, Val MSE: 0.2003, Dir: 1.0
+Epoch [169/1000], Loss: 1.2752, Val MSE: 0.2010, Dir: 1.0
+Epoch [170/1000], Loss: 1.2742, Val MSE: 0.2007, Dir: 1.0
+Epoch [171/1000], Loss: 1.2732, Val MSE: 0.2013, Dir: 1.0
+Epoch [172/1000], Loss: 1.2719, Val MSE: 0.2001, Dir: 1.0
+Epoch [173/1000], Loss: 1.2706, Val MSE: 0.2001, Dir: 1.0
+Epoch [174/1000], Loss: 1.2706, Val MSE: 0.2004, Dir: 1.0
+Epoch [175/1000], Loss: 1.2690, Val MSE: 0.1996, Dir: 1.0
+Epoch [176/1000], Loss: 1.2672, Val MSE: 0.1999, Dir: 1.0
+Epoch [177/1000], Loss: 1.2669, Val MSE: 0.2015, Dir: 1.0
+Epoch [178/1000], Loss: 1.2660, Val MSE: 0.2009, Dir: 1.0
+Epoch [179/1000], Loss: 1.2641, Val MSE: 0.2006, Dir: 1.0
+Epoch [180/1000], Loss: 1.2637, Val MSE: 0.2004, Dir: 1.0
+Epoch [181/1000], Loss: 1.2625, Val MSE: 0.2005, Dir: 1.0
+Epoch [182/1000], Loss: 1.2617, Val MSE: 0.2005, Dir: 1.0
+Epoch [183/1000], Loss: 1.2609, Val MSE: 0.2003, Dir: 1.0
+Epoch [184/1000], Loss: 1.2594, Val MSE: 0.2002, Dir: 1.0
+Epoch [185/1000], Loss: 1.2595, Val MSE: 0.2000, Dir: 1.0
+Final evaluation with complete metrics...
+MSE: 0.1990
+RMSE: 0.4460
+MAE: 0.2800
+Pearson: 0.9800
+Spearman: 0.9790
+Precision@10 Positive: 0.9980
+Precision@10 Negative: 0.9680
+Precision@20 Positive: 0.9970
+Precision@20 Negative: 0.9730
+Precision@50 Positive: 0.9900
+Precision@50 Negative: 0.9740
+Precision@100 Positive: 0.9010
+Precision@100 Negative: 0.8790
+MSE_deg: 0.1990
+RMSE_deg: 0.4460
+MAE_deg: 0.2800
+Pearson_deg: 0.6890
+Spearman_deg: 0.6190
+Precision@10 Positive_deg: 0.7650
+Precision@10 Negative_deg: 0.7600
+Precision@20 Positive_deg: 0.7230
+Precision@20 Negative_deg: 0.7390
+Precision@50 Positive_deg: 0.6230
+Precision@50 Negative_deg: 0.6570
+Precision@100 Positive_deg: 0.4950
+Precision@100 Negative_deg: 0.5150
+MMD: 0.0042
+Wasserstein: 0.0637
+R2: 0.9571
+R2_deg: 0.1887
