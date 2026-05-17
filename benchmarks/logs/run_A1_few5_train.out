@@ -1,0 +1,85 @@
+/home/zhouzhecheng_cluster/anaconda3/envs/xpert/lib/python3.9/site-packages/torch/cuda/__init__.py:51: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Split time_extrap_clean_few_5: moved 181/3639 24h samples into training (few-shot 5%).
+Epoch [1/150], Loss: 381.1532, Val MSE: 49.5229, Dir: 0.0
+Epoch [2/150], Loss: 240.0086, Val MSE: 29.0380, Dir: 0.0
+Epoch [3/150], Loss: 135.0354, Val MSE: 14.9149, Dir: 0.0
+Epoch [4/150], Loss: 65.7201, Val MSE: 6.4008, Dir: 0.0
+Epoch [5/150], Loss: 26.8376, Val MSE: 2.3800, Dir: 0.0
+Epoch [6/150], Loss: 11.8738, Val MSE: 1.4439, Dir: 1.0
+Epoch [7/150], Loss: 9.2365, Val MSE: 1.4062, Dir: 1.0
+Epoch [8/150], Loss: 8.7312, Val MSE: 1.3455, Dir: 1.0
+Epoch [9/150], Loss: 8.0727, Val MSE: 1.2722, Dir: 1.0
+Epoch [10/150], Loss: 7.4184, Val MSE: 1.2044, Dir: 1.0
+Epoch [11/150], Loss: 6.7674, Val MSE: 1.1616, Dir: 1.0
+Epoch [12/150], Loss: 6.2482, Val MSE: 1.0770, Dir: 1.0
+Epoch [13/150], Loss: 5.8136, Val MSE: 1.0156, Dir: 1.0
+Epoch [14/150], Loss: 5.4460, Val MSE: 0.9873, Dir: 1.0
+Epoch [15/150], Loss: 5.1073, Val MSE: 0.9259, Dir: 1.0
+Epoch [16/150], Loss: 4.7698, Val MSE: 0.8815, Dir: 1.0
+Epoch [17/150], Loss: 4.5100, Val MSE: 0.8627, Dir: 1.0
+Epoch [18/150], Loss: 4.2525, Val MSE: 0.8221, Dir: 1.0
+Epoch [19/150], Loss: 4.0146, Val MSE: 0.7734, Dir: 1.0
+Epoch [20/150], Loss: 3.8089, Val MSE: 0.7491, Dir: 1.0
+Epoch [21/150], Loss: 3.6172, Val MSE: 0.7257, Dir: 1.0
+Epoch [22/150], Loss: 3.4731, Val MSE: 0.7031, Dir: 1.0
+Epoch [23/150], Loss: 3.3244, Val MSE: 0.6873, Dir: 1.0
+Epoch [24/150], Loss: 3.2308, Val MSE: 0.6791, Dir: 1.0
+Epoch [25/150], Loss: 3.1551, Val MSE: 0.6525, Dir: 1.0
+Epoch [26/150], Loss: 3.0625, Val MSE: 0.6448, Dir: 1.0
+Epoch [27/150], Loss: 2.9952, Val MSE: 0.6292, Dir: 1.0
+Epoch [28/150], Loss: 2.9473, Val MSE: 0.6347, Dir: 1.0
+Epoch [29/150], Loss: 2.8862, Val MSE: 0.6127, Dir: 1.0
+Epoch [30/150], Loss: 2.8258, Val MSE: 0.6138, Dir: 1.0
+Epoch [31/150], Loss: 2.7557, Val MSE: 0.6111, Dir: 1.0
+Epoch [32/150], Loss: 2.6849, Val MSE: 0.6226, Dir: 1.0
+Epoch [33/150], Loss: 2.6242, Val MSE: 0.6424, Dir: 1.0
+Epoch [34/150], Loss: 2.5821, Val MSE: 0.6175, Dir: 1.0
+Epoch [35/150], Loss: 2.5448, Val MSE: 0.6375, Dir: 1.0
+Epoch [36/150], Loss: 2.5060, Val MSE: 0.6317, Dir: 1.0
+Epoch [37/150], Loss: 2.4766, Val MSE: 0.6394, Dir: 1.0
+Epoch [38/150], Loss: 2.4429, Val MSE: 0.6263, Dir: 1.0
+Epoch [39/150], Loss: 2.4079, Val MSE: 0.6205, Dir: 1.0
+Epoch [40/150], Loss: 2.3924, Val MSE: 0.6352, Dir: 1.0
+Epoch [41/150], Loss: 2.3569, Val MSE: 0.6252, Dir: 1.0
+Epoch [42/150], Loss: 2.3261, Val MSE: 0.6166, Dir: 1.0
+Epoch [43/150], Loss: 2.2962, Val MSE: 0.6250, Dir: 1.0
+Epoch [44/150], Loss: 2.2755, Val MSE: 0.6249, Dir: 1.0
+Epoch [45/150], Loss: 2.2684, Val MSE: 0.6440, Dir: 1.0
+Epoch [46/150], Loss: 2.2476, Val MSE: 0.6313, Dir: 1.0
+Epoch [47/150], Loss: 2.2338, Val MSE: 0.6267, Dir: 1.0
+Epoch [48/150], Loss: 2.2181, Val MSE: 0.6161, Dir: 1.0
+Epoch [49/150], Loss: 2.1928, Val MSE: 0.6270, Dir: 1.0
+Epoch [50/150], Loss: 2.1777, Val MSE: 0.6316, Dir: 1.0
+Epoch [51/150], Loss: 2.1598, Val MSE: 0.6134, Dir: 1.0
+Final evaluation with complete metrics...
+MSE: 0.5970
+RMSE: 0.7730
+MAE: 0.5500
+Pearson: 0.9410
+Spearman: 0.9370
+Precision@10 Positive: 0.9840
+Precision@10 Negative: 0.9620
+Precision@20 Positive: 0.9760
+Precision@20 Negative: 0.9510
+Precision@50 Positive: 0.9400
+Precision@50 Negative: 0.9120
+Precision@100 Positive: 0.7940
+Precision@100 Negative: 0.7810
+MSE_deg: 0.5970
+RMSE_deg: 0.7730
+MAE_deg: 0.5500
+Pearson_deg: 0.4020
+Spearman_deg: 0.3630
+Precision@10 Positive_deg: 0.5040
+Precision@10 Negative_deg: 0.5030
+Precision@20 Positive_deg: 0.4500
+Precision@20 Negative_deg: 0.4570
+Precision@50 Positive_deg: 0.3690
+Precision@50 Negative_deg: 0.3750
+Precision@100 Positive_deg: 0.3000
+Precision@100 Negative_deg: 0.3090
+MMD: 0.0041
+Wasserstein: 0.1721
+R2: 0.8742
+R2_deg: -0.0942

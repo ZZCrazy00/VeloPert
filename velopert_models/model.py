@@ -67,7 +67,7 @@ class ODEFunc(nn.Module):
         mod = self.modulation(drug_embed)
         gamma, beta = torch.chunk(mod, 2, dim=-1)
         v_mod = v * (1 + torch.tanh(gamma)) + beta
-        
+
         return torch.tanh(v_mod / self.max_velocity) * self.max_velocity
 
 class ModulatedDrugEncoder(nn.Module):

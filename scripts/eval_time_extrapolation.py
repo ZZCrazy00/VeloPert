@@ -84,7 +84,8 @@ def panel(P, T, X, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="time_extrap_clean",
-                    choices=["time_extrap_clean", "time_prognostic", "time_diagnostic"])
+                    help="time_extrap_clean | time_extrap_clean_few_<pct> | "
+                         "time_prognostic | time_diagnostic")
     ap.add_argument("--data_path", default=DEFAULT_DATA)
     ap.add_argument("--drug_feat_path", default=DEFAULT_MORGAN)
     ap.add_argument("--ckpt", default="saved_models/velopert_time_prognostic_best.pth")

@@ -75,21 +75,39 @@ def get_data_splits(adata, split_name):
     if 'parsed_time' not in adata.obs:
         adata.obs['parsed_time'] = adata.obs['pert_time'].apply(parse_val).astype(float)
 
-    if split_name == 'time_extrap_clean':
+    if split_name == 'time_extrap_clean' or split_name.startswith('time_extrap_clean_few_'):
         # Clean leave-LAST-timepoint-out: keep ONLY trajectories that contain
         # all 3 measured time points {3,6,24}. Train on the two earliest
         # ({3,6}), test on the latest (24h) only. This guarantees
         # seen=[3,6], held-out=[24] with NO time leakage (the contamination
         # in `time_prognostic`, where 2-timepoint trajectories put 6h in
         # both train and test).
+        #
+        # `time_extrap_clean_few_<pct>` is the few-shot variant: a small
+        # fraction <pct>% of the 24h samples is moved into training (and
+        # removed from test). Sweeping <pct> = 0,5,10,20 separates "pure
+        # extrapolation is impossible" from "the model just needs a little
+        # anchor signal at the target horizon".
         adata.obs['traj_id'] = adata.obs['pert_id'].astype(str) + "_" + adata.obs['parsed_dose'].astype(str)
         n_times = adata.obs.groupby('traj_id')['parsed_time'].transform('nunique')
         adata = adata[n_times >= 3].copy()
         tmax = adata.obs.groupby('traj_id')['parsed_time'].transform('max')
-        train_idx = (adata.obs['parsed_time'] < tmax).values
-        test_idx = (adata.obs['parsed_time'] == tmax).values
-        val_idx = test_idx
-        return adata[train_idx], adata[val_idx], adata[test_idx]
+        train_mask = (adata.obs['parsed_time'] < tmax).values.copy()
+        test_mask = (adata.obs['parsed_time'] == tmax).values.copy()
+
+        if split_name.startswith('time_extrap_clean_few_'):
+            pct = float(split_name.rsplit('_', 1)[1]) / 100.0
+            np.random.seed(42)
+            test_ix = np.where(test_mask)[0]
+            n_move = int(len(test_ix) * pct)
+            if n_move > 0:
+                mv = np.random.choice(test_ix, size=n_move, replace=False)
+                train_mask[mv] = True
+                test_mask[mv] = False
+                print(f"Split {split_name}: moved {n_move}/{len(test_ix)} "
+                      f"24h samples into training (few-shot {pct:.0%}).")
+
+        return adata[train_mask], adata[test_mask], adata[test_mask]
 
     if split_name.startswith('time_prognostic') or split_name == 'time_diagnostic':
         # Trajectory identification: pert_id + dose
