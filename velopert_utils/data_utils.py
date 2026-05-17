@@ -152,11 +152,23 @@ def get_data_splits(adata, split_name):
             test_idx = (adata.obs['time_rank'] == 1)
         val_idx = test_idx
 
-    elif split_name == 'dose_extrap':
+    elif split_name == 'dose_extrap' or split_name.startswith('dose_extrap_few_'):
         mean_doses = adata.obs.groupby('pert_id')['parsed_dose'].transform('mean')
-        train_idx = adata.obs['parsed_dose'] <= mean_doses
-        test_idx = adata.obs['parsed_dose'] > mean_doses
-        val_idx = test_idx
+        train_mask = (adata.obs['parsed_dose'] <= mean_doses).values.copy()
+        test_mask = (adata.obs['parsed_dose'] > mean_doses).values.copy()
+        if split_name.startswith('dose_extrap_few_'):
+            # few-shot: leak pct% of the high-dose held-out samples into train
+            pct = float(split_name.rsplit('_', 1)[1]) / 100.0
+            np.random.seed(42)
+            test_ix = np.where(test_mask)[0]
+            n_move = int(len(test_ix) * pct)
+            if n_move > 0:
+                mv = np.random.choice(test_ix, size=n_move, replace=False)
+                train_mask[mv] = True
+                test_mask[mv] = False
+                print(f"Split {split_name}: moved {n_move}/{len(test_ix)} "
+                      f"high-dose samples into training (few-shot {pct:.0%}).")
+        return adata[train_mask], adata[test_mask], adata[test_mask]
 
     elif split_name == 'multi_dose_5':
         drug_counts = adata.obs.groupby('pert_id')['parsed_dose'].nunique()

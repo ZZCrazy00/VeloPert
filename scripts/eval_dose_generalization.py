@@ -83,7 +83,7 @@ def panel(P, T, X, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="dose_extrap",
-                    choices=["dose_extrap", "multi_dose_5"])
+                    help="dose_extrap | dose_extrap_few_<pct> | multi_dose_5")
     ap.add_argument("--data_path", default=DEFAULT_DATA)
     ap.add_argument("--drug_feat_path", default=DEFAULT_MORGAN)
     ap.add_argument("--ckpt", default="saved_models/velopert_dose_extrap_best.pth")

@@ -1,0 +1,182 @@
+2026-05-17 08:08:00,676 - Starting XPert training on time_extrap_clean_few_40
+2026-05-17 08:08:00,676 - Loading data...
+2026-05-17 08:08:02,608 - time_extrap_clean_few_40: Train(+val)=5367, Test=2184
+2026-05-17 08:08:02,658 - Split sizes: Train=4831, Val=536, Test=2184
+2026-05-17 08:08:02,700 - binning process... n_bins:128
+2026-05-17 08:08:03,900 - binning process... n_bins:128
+2026-05-17 08:08:04,051 - binning process... n_bins:128
+2026-05-17 08:08:04,578 - For cell embedding: using ppi_gene_vector + exp embedding
+2026-05-17 08:08:04,637 - Using dose and time embedding
+2026-05-17 08:08:05,487 - Using sparse attn: False
+2026-05-17 08:08:05,511 - Using sparse attn: False
+2026-05-17 08:08:05,903 - Starting training for 80 epochs
+2026-05-17 08:08:45,771 - Epoch 1/80, Train Loss: 5.2914, Val MSE: 3.9685
+2026-05-17 08:08:46,007 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:09:24,583 - Epoch 2/80, Train Loss: 2.1164, Val MSE: 1.5496
+2026-05-17 08:09:24,802 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:10:04,974 - Epoch 3/80, Train Loss: 1.2338, Val MSE: 0.8741
+2026-05-17 08:10:05,193 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:10:44,393 - Epoch 4/80, Train Loss: 1.0301, Val MSE: 0.6718
+2026-05-17 08:10:44,645 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:11:23,818 - Epoch 5/80, Train Loss: 0.9398, Val MSE: 0.5957
+2026-05-17 08:11:24,074 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:12:03,267 - Epoch 6/80, Train Loss: 0.8743, Val MSE: 0.5701
+2026-05-17 08:12:03,495 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:12:42,312 - Epoch 7/80, Train Loss: 0.8251, Val MSE: 0.5231
+2026-05-17 08:12:42,575 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:13:22,089 - Epoch 8/80, Train Loss: 0.7891, Val MSE: 0.5106
+2026-05-17 08:13:22,382 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:14:01,549 - Epoch 9/80, Train Loss: 0.7640, Val MSE: 0.5021
+2026-05-17 08:14:01,928 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:14:41,080 - Epoch 10/80, Train Loss: 0.7460, Val MSE: 0.5039
+2026-05-17 08:15:19,782 - Epoch 11/80, Train Loss: 0.7350, Val MSE: 0.4967
+2026-05-17 08:15:20,010 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:15:59,980 - Epoch 12/80, Train Loss: 0.7253, Val MSE: 0.4951
+2026-05-17 08:16:00,224 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:16:39,345 - Epoch 13/80, Train Loss: 0.7183, Val MSE: 0.5006
+2026-05-17 08:17:18,505 - Epoch 14/80, Train Loss: 0.7116, Val MSE: 0.4915
+2026-05-17 08:17:18,726 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:17:57,869 - Epoch 15/80, Train Loss: 0.7054, Val MSE: 0.4791
+2026-05-17 08:17:58,086 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:18:37,453 - Epoch 16/80, Train Loss: 0.7000, Val MSE: 0.4820
+2026-05-17 08:19:16,828 - Epoch 17/80, Train Loss: 0.6955, Val MSE: 0.4776
+2026-05-17 08:19:17,049 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:19:56,154 - Epoch 18/80, Train Loss: 0.6915, Val MSE: 0.4810
+2026-05-17 08:20:35,524 - Epoch 19/80, Train Loss: 0.6887, Val MSE: 0.4725
+2026-05-17 08:20:35,747 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:21:14,678 - Epoch 20/80, Train Loss: 0.6850, Val MSE: 0.4756
+2026-05-17 08:21:54,569 - Epoch 21/80, Train Loss: 0.6839, Val MSE: 0.4677
+2026-05-17 08:21:54,841 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:22:33,932 - Epoch 22/80, Train Loss: 0.6808, Val MSE: 0.4691
+2026-05-17 08:23:13,065 - Epoch 23/80, Train Loss: 0.6795, Val MSE: 0.4653
+2026-05-17 08:23:13,287 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:23:52,333 - Epoch 24/80, Train Loss: 0.6764, Val MSE: 0.4636
+2026-05-17 08:23:52,549 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:24:32,138 - Epoch 25/80, Train Loss: 0.6749, Val MSE: 0.4664
+2026-05-17 08:25:11,372 - Epoch 26/80, Train Loss: 0.6732, Val MSE: 0.4621
+2026-05-17 08:25:11,617 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:25:50,768 - Epoch 27/80, Train Loss: 0.6719, Val MSE: 0.4648
+2026-05-17 08:26:29,899 - Epoch 28/80, Train Loss: 0.6713, Val MSE: 0.4621
+2026-05-17 08:26:30,149 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:27:09,039 - Epoch 29/80, Train Loss: 0.6689, Val MSE: 0.4647
+2026-05-17 08:27:48,717 - Epoch 30/80, Train Loss: 0.6675, Val MSE: 0.4644
+2026-05-17 08:28:27,879 - Epoch 31/80, Train Loss: 0.6664, Val MSE: 0.4603
+2026-05-17 08:28:28,129 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:29:07,304 - Epoch 32/80, Train Loss: 0.6654, Val MSE: 0.4597
+2026-05-17 08:29:07,551 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:29:46,051 - Epoch 33/80, Train Loss: 0.6649, Val MSE: 0.4587
+2026-05-17 08:29:46,318 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:30:26,529 - Epoch 34/80, Train Loss: 0.6639, Val MSE: 0.4589
+2026-05-17 08:31:05,679 - Epoch 35/80, Train Loss: 0.6622, Val MSE: 0.4589
+2026-05-17 08:31:44,826 - Epoch 36/80, Train Loss: 0.6611, Val MSE: 0.4608
+2026-05-17 08:32:23,948 - Epoch 37/80, Train Loss: 0.6613, Val MSE: 0.4563
+2026-05-17 08:32:24,166 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:33:02,736 - Epoch 38/80, Train Loss: 0.6597, Val MSE: 0.4590
+2026-05-17 08:33:42,262 - Epoch 39/80, Train Loss: 0.6588, Val MSE: 0.4555
+2026-05-17 08:33:42,518 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:34:21,634 - Epoch 40/80, Train Loss: 0.6582, Val MSE: 0.4586
+2026-05-17 08:35:00,747 - Epoch 41/80, Train Loss: 0.6575, Val MSE: 0.4544
+2026-05-17 08:35:00,963 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:35:39,608 - Epoch 42/80, Train Loss: 0.6559, Val MSE: 0.4550
+2026-05-17 08:36:19,614 - Epoch 43/80, Train Loss: 0.6544, Val MSE: 0.4558
+2026-05-17 08:36:58,755 - Epoch 44/80, Train Loss: 0.6541, Val MSE: 0.4525
+2026-05-17 08:36:59,014 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:37:38,161 - Epoch 45/80, Train Loss: 0.6526, Val MSE: 0.4527
+2026-05-17 08:38:17,345 - Epoch 46/80, Train Loss: 0.6520, Val MSE: 0.4515
+2026-05-17 08:38:17,604 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:38:56,791 - Epoch 47/80, Train Loss: 0.6506, Val MSE: 0.4512
+2026-05-17 08:38:57,004 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:39:36,258 - Epoch 48/80, Train Loss: 0.6493, Val MSE: 0.4503
+2026-05-17 08:39:36,485 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:40:15,559 - Epoch 49/80, Train Loss: 0.6484, Val MSE: 0.4497
+2026-05-17 08:40:15,776 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:40:54,863 - Epoch 50/80, Train Loss: 0.6467, Val MSE: 0.4492
+2026-05-17 08:40:55,157 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:41:34,084 - Epoch 51/80, Train Loss: 0.6456, Val MSE: 0.4484
+2026-05-17 08:41:34,303 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:42:13,901 - Epoch 52/80, Train Loss: 0.6444, Val MSE: 0.4480
+2026-05-17 08:42:14,191 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:42:53,230 - Epoch 53/80, Train Loss: 0.6435, Val MSE: 0.4474
+2026-05-17 08:42:53,527 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:43:32,599 - Epoch 54/80, Train Loss: 0.6414, Val MSE: 0.4458
+2026-05-17 08:43:32,830 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:44:11,626 - Epoch 55/80, Train Loss: 0.6408, Val MSE: 0.4458
+2026-05-17 08:44:11,974 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:44:51,796 - Epoch 56/80, Train Loss: 0.6400, Val MSE: 0.4450
+2026-05-17 08:44:52,022 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:45:31,138 - Epoch 57/80, Train Loss: 0.6386, Val MSE: 0.4441
+2026-05-17 08:45:31,386 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:46:10,451 - Epoch 58/80, Train Loss: 0.6364, Val MSE: 0.4425
+2026-05-17 08:46:10,719 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:46:49,308 - Epoch 59/80, Train Loss: 0.6352, Val MSE: 0.4438
+2026-05-17 08:47:29,408 - Epoch 60/80, Train Loss: 0.6348, Val MSE: 0.4415
+2026-05-17 08:47:29,624 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:48:08,707 - Epoch 61/80, Train Loss: 0.6336, Val MSE: 0.4415
+2026-05-17 08:48:47,758 - Epoch 62/80, Train Loss: 0.6329, Val MSE: 0.4397
+2026-05-17 08:48:48,026 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:49:27,137 - Epoch 63/80, Train Loss: 0.6307, Val MSE: 0.4395
+2026-05-17 08:49:27,370 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:50:06,986 - Epoch 64/80, Train Loss: 0.6298, Val MSE: 0.4388
+2026-05-17 08:50:07,203 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:50:46,361 - Epoch 65/80, Train Loss: 0.6287, Val MSE: 0.4381
+2026-05-17 08:50:46,579 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:51:25,708 - Epoch 66/80, Train Loss: 0.6274, Val MSE: 0.4373
+2026-05-17 08:51:25,936 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:52:05,115 - Epoch 67/80, Train Loss: 0.6260, Val MSE: 0.4368
+2026-05-17 08:52:05,346 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:52:44,744 - Epoch 68/80, Train Loss: 0.6254, Val MSE: 0.4365
+2026-05-17 08:52:44,967 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:53:24,501 - Epoch 69/80, Train Loss: 0.6244, Val MSE: 0.4354
+2026-05-17 08:53:24,759 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:54:03,677 - Epoch 70/80, Train Loss: 0.6233, Val MSE: 0.4343
+2026-05-17 08:54:03,893 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:54:43,097 - Epoch 71/80, Train Loss: 0.6220, Val MSE: 0.4336
+2026-05-17 08:54:43,356 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:55:22,158 - Epoch 72/80, Train Loss: 0.6207, Val MSE: 0.4337
+2026-05-17 08:56:02,181 - Epoch 73/80, Train Loss: 0.6188, Val MSE: 0.4320
+2026-05-17 08:56:02,439 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:56:41,671 - Epoch 74/80, Train Loss: 0.6178, Val MSE: 0.4316
+2026-05-17 08:56:41,889 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:57:21,172 - Epoch 75/80, Train Loss: 0.6173, Val MSE: 0.4306
+2026-05-17 08:57:21,431 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:58:00,699 - Epoch 76/80, Train Loss: 0.6151, Val MSE: 0.4296
+2026-05-17 08:58:00,922 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:58:40,762 - Epoch 77/80, Train Loss: 0.6147, Val MSE: 0.4284
+2026-05-17 08:58:41,017 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 08:59:20,347 - Epoch 78/80, Train Loss: 0.6140, Val MSE: 0.4305
+2026-05-17 08:59:59,562 - Epoch 79/80, Train Loss: 0.6117, Val MSE: 0.4281
+2026-05-17 08:59:59,787 - New best model saved to /home/zhouzhecheng_cluster/project/VeloPert/saved_models/xpert_mdmt/xpert_time_extrap_clean_few_40_best.pth
+2026-05-17 09:00:39,029 - Epoch 80/80, Train Loss: 0.6109, Val MSE: 0.4282
+2026-05-17 09:00:39,029 - Starting final evaluation...
+2026-05-17 09:00:55,772 - 
+XPert Final Test Results on time_extrap_clean_few_40:
+2026-05-17 09:00:55,772 - MSE: 0.4650
+2026-05-17 09:00:55,774 - RMSE: 0.6820
+2026-05-17 09:00:55,774 - MAE: 0.4410
+2026-05-17 09:00:55,774 - Pearson: 0.9510
+2026-05-17 09:00:55,774 - Spearman: 0.9480
+2026-05-17 09:00:55,774 - Precision@10 Positive: 0.9830
+2026-05-17 09:00:55,774 - Precision@10 Negative: 0.9640
+2026-05-17 09:00:55,774 - Precision@20 Positive: 0.9770
+2026-05-17 09:00:55,774 - Precision@20 Negative: 0.9570
+2026-05-17 09:00:55,774 - Precision@50 Positive: 0.9480
+2026-05-17 09:00:55,774 - Precision@50 Negative: 0.9300
+2026-05-17 09:00:55,774 - Precision@100 Positive: 0.8320
+2026-05-17 09:00:55,774 - Precision@100 Negative: 0.8200
+2026-05-17 09:00:55,774 - MSE_deg: 0.4650
+2026-05-17 09:00:55,774 - RMSE_deg: 0.6820
+2026-05-17 09:00:55,774 - MAE_deg: 0.4410
+2026-05-17 09:00:55,774 - Pearson_deg: 0.2790
+2026-05-17 09:00:55,774 - Spearman_deg: 0.2620
+2026-05-17 09:00:55,774 - Precision@10 Positive_deg: 0.3690
+2026-05-17 09:00:55,774 - Precision@10 Negative_deg: 0.3480
+2026-05-17 09:00:55,774 - Precision@20 Positive_deg: 0.3340
+2026-05-17 09:00:55,774 - Precision@20 Negative_deg: 0.3180
+2026-05-17 09:00:55,774 - Precision@50 Positive_deg: 0.2780
+2026-05-17 09:00:55,774 - Precision@50 Negative_deg: 0.2700
+2026-05-17 09:00:55,774 - Precision@100 Positive_deg: 0.2350
+2026-05-17 09:00:55,774 - Precision@100 Negative_deg: 0.2310
+2026-05-17 09:00:55,774 - R2: 0.9022
+2026-05-17 09:00:55,774 - R2_deg: 0.1335
+2026-05-17 09:00:55,774 - MMD: 0.0066
+2026-05-17 09:00:55,774 - Wasserstein: 0.1031
