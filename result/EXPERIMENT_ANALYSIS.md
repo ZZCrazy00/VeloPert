@@ -1,6 +1,6 @@
 # VeloPert Experiment Analysis (Consolidated)
 
-Sources: `result/result.xlsx`, `benchmarks/logs/SUMMARY_*.md`, `logs/xpert_mdmt/*.log`, `result/consolidated_results.csv`.
+Sources: `result/result.xlsx`, `benchmarks/logs/SUMMARY_*.md`, optional `logs/xpert_mdmt/*.log`, `result/extrapolation.csv`, and `result/consolidated_results.csv`.
 
 Metric of interest: **R²_deg** (degree-space R²); predict-control baseline ≈ 0.
 

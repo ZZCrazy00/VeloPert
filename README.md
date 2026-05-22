@@ -33,6 +33,7 @@ VeloPert/
 │   ├── reeval_sdst_5fold.py      # Clean 5-fold recompute (SDST)
 │   ├── eval_time_extrapolation.py# Few-shot continuous-time generalization
 │   ├── eval_dose_generalization.py# Dose generalization
+│   ├── consolidate_all.py         # Consolidate experiment outputs into result/
 │   ├── plot_results.py           # VeloPert vs XPert results bar chart
 │   ├── vorinostat_figures.py     # Continuous dose×time case study
 │   └── plot_trajectories_paper.py# Publication trajectory figure
@@ -40,10 +41,9 @@ VeloPert/
 │   ├── RESULTS.md                # Headline results (VeloPert vs XPert)
 │   ├── run_standard_splits.sh    # split_1..split_5
 │   ├── run_time_dose_splits.sh   # time / dose generalization
-│   ├── aggregate_results.py      # Logs -> summary CSV
 │   ├── figures/                  # Generated figures (incl. fig_results_bar.png)
-│   └── logs/                     # 5-fold summaries
-├── result/                       # Loss-curve plotting
+│   └── logs/                     # compact summary markdown files
+├── result/                       # consolidated tables, analysis, and charts
 ├── data/                         # h5ad datasets (not tracked in git)
 └── saved_models/                 # Trained checkpoints (not tracked in git)
     ├── velopert_split_*_best.pth # MDMT-subset checkpoints used by eval.py
@@ -72,10 +72,9 @@ python scripts/eval.py --split split_1 --device cuda:0
 
 ### Benchmark sweeps
 ```bash
-cd benchmarks
-./run_standard_splits.sh cuda:0       # split_1..5
-./run_time_dose_splits.sh cuda:0      # time / dose splits
-python aggregate_results.py           # writes the summary CSV
+./benchmarks/run_standard_splits.sh cuda:0       # split_1..5
+./benchmarks/run_time_dose_splits.sh cuda:0      # time / dose splits
+python scripts/consolidate_all.py                # writes result/*.csv and summary markdown
 ```
 
 ### Clean 5-fold recompute
@@ -85,8 +84,8 @@ python scripts/reeval_sdst_5fold.py   # -> benchmarks/logs/SUMMARY_sdst_5fold_cl
 ```
 
 ### Continuous time/dose generalization (vs static SOTA XPert)
-Headline results and figure: see `benchmarks/RESULTS.md` and
-`benchmarks/figures/fig_results_bar.png`.
+Headline results and figure: see `EXPERIMENTAL_SUMMARY.md`,
+`result/EXPERIMENT_ANALYSIS.md`, and `benchmarks/figures/fig_results_bar.png`.
 
 ```bash
 # Dose generalization: hold out high doses, predict them.
