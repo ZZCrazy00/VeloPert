@@ -1,0 +1,13 @@
+{
+  "batch_size": 128,
+  "dec_time": "smooth",
+  "drug_dim": 128,
+  "latent_dim": 256,
+  "lr": 0.0001,
+  "model": "cond_latent_ode",
+  "use_ode": true,
+  "w_curv": 0.0,
+  "w_deg": 5.0,
+  "w_dir": 1.0,
+  "w_vnorm": 0.0
+}

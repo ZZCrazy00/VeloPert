@@ -32,9 +32,10 @@ from velopert_utils.data_utils import (
     L1000Dataset, load_l1000_splits_adata, _parsed_doses,
 )
 from velopert_utils.metrics import compute_metrics_gpu, aggregate_trajectory_consistency
+from velopert_utils.paths import DEFAULT_DATA_PATH, DEFAULT_DRUG_FEAT_PATH, resolve_checkpoint_path
 
-DEFAULT_DATA = "/home/zhouzhecheng_cluster/project/test_project/XPert-main/processed_data/l1000_mdmt_68830_subset.h5ad"
-DEFAULT_MORGAN = "/home/zhouzhecheng_cluster/project/test_project/XPert-main/processed_data/all_drugs_idx2morgan.npy"
+DEFAULT_DATA = str(DEFAULT_DATA_PATH)
+DEFAULT_MORGAN = str(DEFAULT_DRUG_FEAT_PATH)
 
 
 @torch.no_grad()
@@ -99,7 +100,9 @@ def main():
     held = np.unique(np.round(_parsed_doses(test_data), 6))
     print(f"[{args.split}] #seen doses: {len(seen)}  #held-out doses: {len(held)}")
 
-    if not os.path.exists(args.ckpt):
+    try:
+        ckpt_path = resolve_checkpoint_path(args.ckpt)
+    except FileNotFoundError:
         print(f"\n!! checkpoint not found: {args.ckpt}\n"
               f"   Train it first:\n"
               f"   python main.py --mode train --split {args.split} --device {args.device}\n"
@@ -108,9 +111,9 @@ def main():
 
     model = VeloPert(gene_num, latent_dim=256, drug_feat_dim=1024, drug_dim=128).to(device)
     try:
-        model.load_state_dict(torch.load(args.ckpt, map_location=device))
+        model.load_state_dict(torch.load(ckpt_path, map_location=device))
     except RuntimeError as e:
-        print(f"\n!! Could not load {args.ckpt} into the current VeloPert:\n   {e}\n"
+        print(f"\n!! Could not load {ckpt_path} into the current VeloPert:\n   {e}\n"
               f"   Retrain with the current architecture: "
               f"python main.py --mode train --split {args.split} --device {args.device}")
         return

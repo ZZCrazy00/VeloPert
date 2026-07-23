@@ -75,6 +75,18 @@ def get_data_splits(adata, split_name):
     if 'parsed_time' not in adata.obs:
         adata.obs['parsed_time'] = adata.obs['pert_time'].apply(parse_val).astype(float)
 
+    def move_fewshot_targets(train_mask, test_mask, pct, label):
+        np.random.seed(42)
+        test_ix = np.where(test_mask)[0]
+        n_move = int(len(test_ix) * pct)
+        if n_move > 0:
+            mv = np.random.choice(test_ix, size=n_move, replace=False)
+            train_mask[mv] = True
+            test_mask[mv] = False
+            print(f"Split {split_name}: moved {n_move}/{len(test_ix)} "
+                  f"{label} samples into training (few-shot {pct:.0%}).")
+        return train_mask, test_mask
+
     if split_name == 'time_extrap_clean' or split_name.startswith('time_extrap_clean_few_'):
         # Clean leave-LAST-timepoint-out: keep ONLY trajectories that contain
         # all 3 measured time points {3,6,24}. Train on the two earliest
@@ -107,6 +119,35 @@ def get_data_splits(adata, split_name):
                 print(f"Split {split_name}: moved {n_move}/{len(test_ix)} "
                       f"24h samples into training (few-shot {pct:.0%}).")
 
+        return adata[train_mask], adata[test_mask], adata[test_mask]
+
+    if split_name.startswith('time_early_few_') or split_name.startswith('time_interp_mid_few_'):
+        # Custom continuous-time target-anchor splits.
+        #
+        # time_early_few_<pct>:
+        #   train on later anchors {6h,24h} plus pct% of 3h target samples;
+        #   test on the remaining 3h samples. This is reverse/early-time
+        #   generalization.
+        #
+        # time_interp_mid_few_<pct>:
+        #   train on bracketing anchors {3h,24h} plus pct% of 6h target samples;
+        #   test on the remaining 6h samples. The MDMT subset has no 12h, so
+        #   6h is the only strict interpolation target between 3h and 24h.
+        adata.obs['traj_id'] = adata.obs['pert_id'].astype(str) + "_" + adata.obs['parsed_dose'].astype(str)
+        required = {3.0, 6.0, 24.0}
+        time_sets = adata.obs.groupby('traj_id')['parsed_time'].transform(lambda s: required.issubset(set(s)))
+        adata = adata[time_sets].copy()
+
+        pct = float(split_name.rsplit('_', 1)[1]) / 100.0
+        if split_name.startswith('time_early_few_'):
+            target_time = 3.0
+            target_label = "3h target"
+        else:
+            target_time = 6.0
+            target_label = "6h target"
+        test_mask = (adata.obs['parsed_time'] == target_time).values.copy()
+        train_mask = ~test_mask
+        train_mask, test_mask = move_fewshot_targets(train_mask, test_mask, pct, target_label)
         return adata[train_mask], adata[test_mask], adata[test_mask]
 
     if split_name.startswith('time_prognostic') or split_name == 'time_diagnostic':
@@ -170,6 +211,31 @@ def get_data_splits(adata, split_name):
                       f"high-dose samples into training (few-shot {pct:.0%}).")
         return adata[train_mask], adata[test_mask], adata[test_mask]
 
+    elif split_name.startswith('dose_low_few_'):
+        # Reverse dose extrapolation: train on high doses plus a few low-dose
+        # anchors, then test on the remaining low-dose samples.
+        mean_doses = adata.obs.groupby('pert_id')['parsed_dose'].transform('mean')
+        test_mask = (adata.obs['parsed_dose'] <= mean_doses).values.copy()
+        train_mask = (adata.obs['parsed_dose'] > mean_doses).values.copy()
+        pct = float(split_name.rsplit('_', 1)[1]) / 100.0
+        train_mask, test_mask = move_fewshot_targets(train_mask, test_mask, pct, "low-dose target")
+        return adata[train_mask], adata[test_mask], adata[test_mask]
+
+    elif split_name.startswith('dose_interp_mid_few_'):
+        # Dose interpolation: for drugs with >=3 unique doses, train on the
+        # lowest and highest observed doses plus pct% of middle-dose anchors;
+        # test on the remaining middle-dose samples.
+        dose_counts = adata.obs.groupby('pert_id')['parsed_dose'].transform('nunique')
+        adata = adata[dose_counts >= 3].copy()
+        low = adata.obs.groupby('pert_id')['parsed_dose'].transform('min')
+        high = adata.obs.groupby('pert_id')['parsed_dose'].transform('max')
+        endpoint = (adata.obs['parsed_dose'] == low) | (adata.obs['parsed_dose'] == high)
+        train_mask = endpoint.values.copy()
+        test_mask = (~endpoint).values.copy()
+        pct = float(split_name.rsplit('_', 1)[1]) / 100.0
+        train_mask, test_mask = move_fewshot_targets(train_mask, test_mask, pct, "middle-dose target")
+        return adata[train_mask], adata[test_mask], adata[test_mask]
+
     elif split_name == 'multi_dose_5':
         drug_counts = adata.obs.groupby('pert_id')['parsed_dose'].nunique()
         rich_drugs = drug_counts[drug_counts >= 5].index
@@ -185,8 +251,12 @@ def get_data_splits(adata, split_name):
             test_mask[is_drug & is_test_dose], train_mask[is_drug & (~is_test_dose)] = True, True
         train_idx, val_idx, test_idx = train_mask, test_mask, test_mask
     else:
-        train_idx, test_idx = adata.obs[split_name] == 'train', adata.obs[split_name] == 'test'
-        val_idx = adata.obs[split_name] == 'valid' if 'valid' in adata.obs.columns else test_idx
+        split_values = adata.obs[split_name].astype(str)
+        train_idx = split_values == 'train'
+        test_idx = split_values == 'test'
+        val_idx = split_values == 'valid'
+        if not np.asarray(val_idx).any():
+            val_idx = test_idx
     
     return adata[train_idx], adata[val_idx], adata[test_idx]
 

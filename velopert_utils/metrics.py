@@ -1,17 +1,8 @@
-"""Shared evaluation helpers for VeloPert.
-
-Pulled out of scripts/train.py so scripts/eval.py and notebooks can reuse them
-without importing from a training script.
-"""
+"""Shared evaluation helpers for VeloPert."""
 import numpy as np
 import torch
-from scipy.stats import wasserstein_distance
+from scipy.stats import pearsonr, spearmanr, wasserstein_distance
 from sklearn.metrics import r2_score
-
-from velopert_utils.paths import ensure_xpert_on_syspath
-
-ensure_xpert_on_syspath()
-from metrics import get_metrics_new  # noqa: E402  (XPert-main/metrics.py)
 
 
 def calculate_mmd_gpu(x: torch.Tensor, y: torch.Tensor, sigma: float = 1.0) -> float:
@@ -32,25 +23,45 @@ def calculate_mmd_gpu(x: torch.Tensor, y: torch.Tensor, sigma: float = 1.0) -> f
     return (XX + YY - 2.0 * XY).item()
 
 
+def _mean_sample_corr(y_true: np.ndarray, y_pred: np.ndarray, kind: str) -> float:
+    values = []
+    corr_fn = pearsonr if kind == "pearson" else spearmanr
+    for true_row, pred_row in zip(y_true, y_pred):
+        if np.std(true_row) == 0 or np.std(pred_row) == 0:
+            continue
+        result = corr_fn(true_row, pred_row)
+        corr = result.statistic if hasattr(result, "statistic") else result[0]
+        if np.isfinite(corr):
+            values.append(float(corr))
+    return float(np.mean(values)) if values else float("nan")
+
+
 def compute_metrics_gpu(all_trues: torch.Tensor,
                         all_preds: torch.Tensor,
                         all_x0s: torch.Tensor,
                         device=None) -> dict:
-    """Full metric panel: XPert base metrics + MMD + Wasserstein + R2 (raw and deg)."""
+    """Compute the metric panel used by training and evaluation."""
     y_true_np = all_trues.cpu().numpy()
     y_pred_np = all_preds.cpu().numpy()
     x0_np = all_x0s.cpu().numpy()
+    y_true_deg = y_true_np - x0_np
+    y_pred_deg = y_pred_np - x0_np
 
-    metrics = get_metrics_new(y_true_np, y_pred_np, x0_np)
+    mse = float(np.mean((y_true_np - y_pred_np) ** 2))
+    metrics = {
+        "MSE": mse,
+        "RMSE": float(np.sqrt(mse)),
+        "Pearson": _mean_sample_corr(y_true_np, y_pred_np, "pearson"),
+        "Pearson_deg": _mean_sample_corr(y_true_deg, y_pred_deg, "pearson"),
+        "Spearman": _mean_sample_corr(y_true_np, y_pred_np, "spearman"),
+        "Spearman_deg": _mean_sample_corr(y_true_deg, y_pred_deg, "spearman"),
+        "R2": float(r2_score(y_true_np.flatten(), y_pred_np.flatten())),
+        "R2_deg": float(r2_score(y_true_deg.flatten(), y_pred_deg.flatten())),
+    }
     metrics['MMD'] = calculate_mmd_gpu(all_trues, all_preds)
-
     w_dists = [wasserstein_distance(y_true_np[i], y_pred_np[i])
                for i in range(min(len(y_true_np), 500))]
     metrics['Wasserstein'] = float(np.mean(w_dists))
-
-    metrics['R2'] = r2_score(y_true_np.flatten(), y_pred_np.flatten())
-    metrics['R2_deg'] = r2_score((y_true_np - x0_np).flatten(),
-                                 (y_pred_np - x0_np).flatten())
     return metrics
 
 

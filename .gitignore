@@ -1,20 +1,89 @@
-# Large data and model artifacts (kept local only)
-data/
-saved_models/
-*.h5ad
-*.pth
-*.npy
-
-# Python
+# Python caches/builds
 __pycache__/
 *.py[cod]
 *.egg-info/
-.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
 
-# Archives
+# Local environments
+.venv/
+venv/
+env/
+.conda/
+.conda-envs/
+
+# Editor/OS files
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Secrets and local overrides
+.env
+.env.*
+*.local
+
+# Large local datasets and experiment artifacts
+data/*
+!data/README.md
+saved_models/*
+!saved_models/README.md
+logs/
+result/
+benchmarks/
+
+# Generated figures and manuscript binaries
+figures/*
+!figures/README.md
+docs/*
+!docs/PROJECT_STRUCTURE.md
+!docs/SCRIPT_INDEX.md
+docs/*.docx
+docs/*论文*/
+docs/archive/
+manifest.csv
+gap_audit_report.md
+second_round_experiment_summary.md
+missing_annotation_requirements.md
+
+# Third-party data/resources with external licensing.
+resources/gmt/*.gmt
+
+# Optional vendored baselines; clone separately for reproduction runs.
+external_baselines/*
+!external_baselines/README.md
+
+# Keep the public script surface small. Local research, plotting, and queue
+# scripts remain in the working tree but are not included by default.
+scripts/*
+!scripts/__init__.py
+!scripts/README.md
+!scripts/train.py
+!scripts/eval.py
+!scripts/eval_time_extrapolation.py
+!scripts/eval_dose_generalization.py
+!scripts/build_l1000_ood_splits.py
+!scripts/materialize_l1000_ood_splits.py
+!scripts/download_l1000_pretrain_zenodo.py
+run_xpert_mdmt.py
+velopert_utils/check_velocity_cheating.py
+
+# Model/checkpoint/data formats
+*.h5ad
+*.h5
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+*.pkl
+
+# Logs and archives
+*.log
+*.out
+*.tar
 *.tar.gz
-
-# Raw experiment logs; keep compact SUMMARY_*.md and result/*.csv instead
-benchmarks/logs/run_*.out
-benchmarks/logs/benchmark_*.log
-logs/**/*.log
+*.zip

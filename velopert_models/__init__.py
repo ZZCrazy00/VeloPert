@@ -1,3 +1,4 @@
+from velopert_models.cond_latent_ode import CondLatentODE, CondLatentODEFunc
 from velopert_models.model import (
     ModulatedDrugEncoder,
     ModulatedLinear,
@@ -9,6 +10,8 @@ from velopert_models.model import (
 
 __all__ = [
     "VeloPert",
+    "CondLatentODE",
+    "CondLatentODEFunc",
     "ODEFunc",
     "ModulatedDrugEncoder",
     "ModulatedLinear",

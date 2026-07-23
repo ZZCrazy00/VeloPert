@@ -1,4 +1,5 @@
 """Quick sanity-check: print sizes of each data split."""
+import argparse
 import os
 import sys
 
@@ -27,4 +28,6 @@ def main(data_path: str = str(DEFAULT_DATA_PATH)) -> None:
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("data_path", nargs="?", default=str(DEFAULT_DATA_PATH))
+    main(parser.parse_args().data_path)
