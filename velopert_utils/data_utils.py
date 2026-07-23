@@ -9,9 +9,8 @@ class L1000Dataset(Dataset):
         """time_override / dose_override: optional 1-D arrays (one per obs) of
         times in HOURS / raw doses that replace the measured values.
 
-        Used by the generalization studies to ask the model "what would you
-        predict at the *nearest seen* time/dose" — the strongest thing a
-        time-/dose-agnostic static model (XPert / TranSiGen) can do.
+        Used by generalization studies to ask the model what it would predict
+        at the nearest seen time/dose, approximating a static model ceiling.
         """
         self.adata = adata
         self.drug_feat_dict = drug_feat_dict

@@ -1,12 +1,15 @@
 # VeloPert
 
-VeloPert predicts drug-induced gene-expression perturbations with an
-XPert-style encoder/decoder and a continuous-time Neural ODE latent dynamics
-module.
+VeloPert is an independent continuous-time perturbation model for predicting
+drug-induced gene-expression responses from control expression, drug features,
+dose, and time.
 
-The final model uses a Neural ODE transition, a smooth time decoder, and
-reconstruction, direction, and DEG losses. A `cond_latent_ode` baseline is
-included for ODE-family comparisons.
+The model maps control expression into a latent state, encodes molecular drug
+features with dose-conditioned modulation, evolves the latent state through a
+drug-conditioned Neural ODE, and decodes the result with a smooth time
+embedding to predict treated expression. Training uses reconstruction,
+direction, and differential-expression magnitude losses. A compact
+`cond_latent_ode` variant is included for architecture comparisons.
 
 ## Repository
 

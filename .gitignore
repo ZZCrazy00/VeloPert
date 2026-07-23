@@ -68,7 +68,7 @@ scripts/*
 !scripts/build_l1000_ood_splits.py
 !scripts/materialize_l1000_ood_splits.py
 !scripts/download_l1000_pretrain_zenodo.py
-run_xpert_mdmt.py
+run_*_mdmt.py
 velopert_utils/check_velocity_cheating.py
 
 # Model/checkpoint/data formats

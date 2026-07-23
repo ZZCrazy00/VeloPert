@@ -2,11 +2,10 @@
 
 Setup: train on a subset of time points, hold one time point out, predict it.
 
-Why this matters: XPert / TranSiGen treat time as a discrete condition (or
-ignore it). They structurally CANNOT predict a time point absent from
-training — the best a time-agnostic model can do is reuse its prediction
-from the nearest trained time. VeloPert integrates its Neural ODE to the
-unseen time, so it should beat that ceiling.
+Why this matters: discrete or time-agnostic perturbation models cannot
+naturally predict a time point absent from training; the best static ceiling is
+to reuse the nearest trained time. VeloPert integrates its Neural ODE to the
+unseen time.
 
 Baselines reported alongside VeloPert@true-t:
   - NoChange          : x_hat = x0 (control); trivial lower bound.

@@ -19,14 +19,9 @@ CHECKPOINT_DIRS = [
     SAVED_MODELS_DIR / "ode_reg_grid",
     SAVED_MODELS_DIR / "hparam_search",
     SAVED_MODELS_DIR / "pretrain",
-    SAVED_MODELS_DIR / "baselines" / "xpert_mdmt",
-    SAVED_MODELS_DIR / "xpert_mdmt",
     SAVED_MODELS_DIR / "mdmt_split",
     SAVED_MODELS_DIR / "sdst_split",
 ]
-
-# Optional XPert checkout used only by legacy baseline scripts kept locally.
-XPERT_ROOT = Path(os.environ.get("XPERT_ROOT", PROJECT_ROOT / "external_baselines" / "XPert-main"))
 
 # Default local datasets. CLI arguments or environment variables may override them.
 DEFAULT_DATA_PATH = Path(
@@ -35,24 +30,6 @@ DEFAULT_DATA_PATH = Path(
 DEFAULT_DRUG_FEAT_PATH = Path(
     os.environ.get("VELOP_DRUG_FEAT_PATH", PROJECT_ROOT / "data" / "all_drugs_idx2morgan.npy")
 )
-
-# Pre-trained features used by XPert — we now ingest them into VeloPert too for
-# a fair architectural comparison.
-DEFAULT_HG_DRUG_EMBED_PATH = XPERT_ROOT / "HG_data" / "saved_embedding" / "HG_drug_embeddings.npy"
-DEFAULT_PPI_GENE_VECTOR_PATH = XPERT_ROOT / "processed_data" / "PPI_gene_vector_128d.npy"
-
-
-def ensure_xpert_on_syspath() -> None:
-    """Add an optional XPert checkout to sys.path for legacy baseline scripts."""
-    import sys
-
-    if not XPERT_ROOT.exists():
-        raise FileNotFoundError(
-            f"XPert checkout not found at {XPERT_ROOT}. Set XPERT_ROOT to run XPert baselines."
-        )
-    p = str(XPERT_ROOT.resolve())
-    if p not in sys.path:
-        sys.path.append(p)
 
 
 def ensure_project_on_syspath() -> None:
