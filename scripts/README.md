@@ -10,6 +10,3 @@ small:
 - `build_l1000_ood_splits.py`: create sidecar OOD split CSV files.
 - `materialize_l1000_ood_splits.py`: add sidecar split labels to an h5ad file.
 - `download_l1000_pretrain_zenodo.py`: download the optional pretraining archive.
-
-One-off paper analysis, plotting, queue, and baseline scripts are kept local
-and excluded from the default GitHub export.
