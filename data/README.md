@@ -1,7 +1,5 @@
 # Data
 
-Large datasets are not committed to this repository.
-
 Expected local files:
 
 - `l1000_mdmt_68830_subset.h5ad`
