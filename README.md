@@ -64,10 +64,3 @@ Useful references:
 - `data/README.md`: expected local datasets.
 - `saved_models/README.md`: checkpoint organization.
 
-## GitHub Notes
-
-This repository is configured so `git add .` keeps source and lightweight
-documentation while excluding datasets, checkpoints, logs, generated results,
-figures, manuscript binaries, local environments, and caches.
-
-Choose and add a `LICENSE` before publishing.
