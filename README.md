@@ -13,13 +13,12 @@ direction, and differential-expression magnitude losses. A compact
 
 ## Repository
 
-- `main.py`: train/evaluate CLI.
+- `main.py`: train/evaluate/predict CLI.
 - `run.sh`: command wrapper for common training, evaluation, and data-prep jobs.
 - `velopert_models/`: model definitions.
 - `velopert_utils/`: splits, metrics, paths, and data utilities.
 - `scripts/`: core training, evaluation, and dataset preparation scripts.
 - `configs/`: lightweight experiment configs.
-- `docs/`: project notes and reproducibility documentation.
 
 Large local artifacts are intentionally ignored by git:
 
@@ -56,11 +55,31 @@ Then run:
 ./run.sh eval --split split_1 --device cuda:0
 ```
 
-Useful references:
+## Prediction
+
+After training, run the following command to predict treated expression for
+every input row, preserving the original row and gene order.
+
+```bash
+./run.sh predict --split split_1 --output_path result/predictions.h5ad
+```
+
+Use `--data_path` to select an input H5AD with controls in `obsm["X_ctl"]`,
+the training gene order, and `pert_idx`, `pert_dose`, and `pert_time` in
+`obs`. Each drug index needs an entry in the training feature dictionary.
+Prediction uses `--split` to locate weights only. It requires no split labels
+or measured targets. The default output is `result/predictions.npy`.
+An H5AD output stores predictions in `X` and retains `obs` and `var`.
+
+For both `eval` and `predict`, match the training options `--model`,
+`--latent_dim`, `--drug_dim`, `--dec_time`, `--split`, and `--tag`.
+Use distinct tags when training multiple models on the same split.
+An explicit `--model_path` overrides automatic checkpoint selection.
+
+## Useful references
 
 - `RUNBOOK.md`: common commands.
-- `docs/PROJECT_STRUCTURE.md`: repository layout.
-- `docs/SCRIPT_INDEX.md`: script map.
+- `scripts/README.md`: script map.
 - `data/README.md`: expected local datasets.
 - `saved_models/README.md`: checkpoint organization.
 

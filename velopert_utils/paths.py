@@ -90,3 +90,13 @@ def resolve_checkpoint_path(path: str | Path) -> Path:
     if p.exists():
         return p
     raise FileNotFoundError(f"Checkpoint not found: {path}")
+
+
+def inference_checkpoint(split: str, tag: str = "", path: str = "") -> Path:
+    """Prefer the training destination, with fallback for legacy checkpoints."""
+    if path:
+        return resolve_checkpoint_path(path)
+    preferred = build_checkpoint_path(split, tag)
+    if preferred.is_file():
+        return preferred
+    return resolve_checkpoint_path(Path("saved_models") / preferred.name)

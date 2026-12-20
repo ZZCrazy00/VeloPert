@@ -5,7 +5,7 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 
 class L1000Dataset(Dataset):
-    def __init__(self, adata, drug_feat_dict, time_override=None, dose_override=None):
+    def __init__(self, adata, drug_feat_dict, time_override=None, dose_override=None, *, include_target=True):
         """time_override / dose_override: optional 1-D arrays (one per obs) of
         times in HOURS / raw doses that replace the measured values.
 
@@ -15,7 +15,7 @@ class L1000Dataset(Dataset):
         self.adata = adata
         self.drug_feat_dict = drug_feat_dict
         self.x_ctl_all = adata.obsm['X_ctl']
-        self.x_trt_all = adata.X
+        self.x_trt_all = adata.X if include_target else None
         self.pert_indices = adata.obs['pert_idx'].values
         self.doses = adata.obs['pert_dose'].values
         self.times = adata.obs['pert_time'].values
@@ -34,8 +34,6 @@ class L1000Dataset(Dataset):
     def __getitem__(self, idx):
         x0 = self.x_ctl_all[idx]
         if hasattr(x0, "toarray"): x0 = x0.toarray().flatten()
-        x_target = self.x_trt_all[idx]
-        if hasattr(x_target, "toarray"): x_target = x_target.toarray().flatten()
         pert_idx = self.pert_indices[idx]
         drug_fp = self.drug_feat_dict.get(pert_idx, np.zeros(1024))
         
@@ -51,13 +49,19 @@ class L1000Dataset(Dataset):
             time = float(self.time_override[idx])
         else:
             time = parse_val(self.times[idx])
-        return {
+        sample = {
             'x0': torch.tensor(x0, dtype=torch.float32),
-            'x_target': torch.tensor(x_target, dtype=torch.float32),
             'drug_feat': torch.tensor(drug_fp, dtype=torch.float32),
             'dose': torch.tensor([np.log1p(dose)], dtype=torch.float32),
             'time': torch.tensor([time / 24.0], dtype=torch.float32)
         }
+        if self.x_trt_all is not None:
+            target = self.x_trt_all[idx]
+            if hasattr(target, "toarray"):
+                target = target.toarray().flatten()
+            sample['x_target'] = torch.tensor(target, dtype=torch.float32)
+        return sample
+
 
 def get_data_splits(adata, split_name):
     """

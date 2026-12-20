@@ -11,6 +11,7 @@ usage() {
 Usage:
   ./run.sh train [main.py args]
   ./run.sh eval [main.py args]
+  ./run.sh predict [main.py args]
   ./run.sh eval-time [eval_time_extrapolation.py args]
   ./run.sh eval-dose [eval_dose_generalization.py args]
   ./run.sh build-ood-splits [build_l1000_ood_splits.py args]
@@ -31,6 +32,9 @@ case "$cmd" in
     ;;
   eval)
     exec "$PYTHON_BIN" main.py --mode eval "$@"
+    ;;
+  predict)
+    exec "$PYTHON_BIN" main.py --mode predict "$@"
     ;;
   eval-time)
     exec "$PYTHON_BIN" scripts/eval_time_extrapolation.py "$@"

@@ -37,7 +37,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument('--w_dir', type=float, default=1.0, help='Direction loss weight')
     parser.add_argument('--w_deg', type=float, default=5.0, help='Degree-MSE loss weight')
     parser.add_argument('--tag', type=str, default='', help='Checkpoint name suffix')
-    parser.add_argument('--model_path', type=str, default='', help='Optional checkpoint path for eval')
+    parser.add_argument('--model_path', type=str, default='', help='Optional checkpoint path for eval or predict')
+    parser.add_argument('--output_path', default='result/predictions.npy',
+                        help='Prediction output (.npy or .h5ad)')
     parser.add_argument('--pretrained_path', type=str, default='',
                         help='Optional checkpoint path used to initialize training')
 
@@ -58,8 +60,8 @@ def main() -> None:
         from scripts.eval import evaluate
         evaluate(args)
     elif args.mode == 'predict':
-        # TODO: implement predict CLI (load ckpt, read h5ad, run forward, dump npy/h5ad).
-        print("Prediction mode not implemented yet. See README.md for example code.")
+        from scripts.eval import predict
+        predict(args)
 
 
 if __name__ == '__main__':

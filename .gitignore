@@ -42,7 +42,6 @@ docs/*
 !docs/PROJECT_STRUCTURE.md
 !docs/SCRIPT_INDEX.md
 docs/*.docx
-docs/*论文*/
 docs/archive/
 manifest.csv
 gap_audit_report.md

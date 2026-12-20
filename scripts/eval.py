@@ -1,90 +1,77 @@
-from __future__ import annotations
-
-import argparse
-import os
+"""Evaluate a held-out split or predict every input row in order."""
 import sys
+from pathlib import Path
 
+import numpy as np
+import scanpy as sc
 import torch
+from torch.utils.data import DataLoader
 
-# Add parent directory to path.
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from velopert_models.model import VeloPert
-from velopert_utils.data_utils import load_l1000_mdmt
-from velopert_utils.paths import (
-    DEFAULT_DATA_PATH,
-    DEFAULT_DRUG_FEAT_PATH,
-    SAVED_MODELS_DIR,
-    resolve_checkpoint_path,
-)
-from velopert_utils.metrics import compute_metrics_gpu
+from velopert_models import MODEL_REGISTRY
+from velopert_utils.data_utils import L1000Dataset, load_l1000_mdmt
+from velopert_utils.metrics import evaluate_model
+from velopert_utils.paths import inference_checkpoint
+
+
+def load_model(args, gene_num, device):
+    path = inference_checkpoint(args.split, args.tag, args.model_path)
+    print(f"Loading {args.model} weights from {path}")
+    model = MODEL_REGISTRY[args.model](
+        gene_num, latent_dim=args.latent_dim, drug_feat_dim=1024,
+        drug_dim=args.drug_dim, use_ode=args.use_ode, dec_time=args.dec_time,
+    )
+    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
+    return model.to(device).eval()
 
 
 def evaluate(args):
-    data_path = args.data_path
-    drug_feat_path = args.drug_feat_path
-    batch_size = args.batch_size
-    latent_dim = args.latent_dim
-    drug_dim = args.drug_dim
-    split = args.split
-
     device = torch.device(args.device if torch.cuda.is_available() else "cpu")
-    print(f"Using device: {device}")
-
-    _, _, test_loader, gene_num = load_l1000_mdmt(
-        data_path, drug_feat_path, split_name=split, batch_size=batch_size
+    _, _, loader, gene_num = load_l1000_mdmt(
+        args.data_path, args.drug_feat_path, split_name=args.split, batch_size=args.batch_size
     )
-    print(f"Data loaded for {split}. Gene number: {gene_num}")
+    model = load_model(args, gene_num, device)
+    metrics = evaluate_model(model, loader, device)
+    print(f"Results for {args.split}:")
+    for key, value in metrics.items():
+        print(f"{key}: {value:.4f}")
+    return metrics
 
-    model = VeloPert(gene_num, latent_dim=latent_dim, drug_feat_dim=1024, drug_dim=drug_dim).to(device)
 
-    raw_model_path = args.model_path or str(SAVED_MODELS_DIR / f"velopert_{split}_best.pth")
-    try:
-        model_path = resolve_checkpoint_path(raw_model_path)
-    except FileNotFoundError as exc:
-        print(f"Model file not found: {exc}")
-        return
+@torch.no_grad()
+def predict(args):
+    output = Path(args.output_path).expanduser()
+    if output.suffix not in {".npy", ".h5ad"}:
+        raise ValueError("--output_path must end in .npy or .h5ad")
+    if output.resolve() in {Path(args.data_path).resolve(), Path(args.drug_feat_path).resolve()}:
+        raise ValueError("Prediction output must differ from the input files")
 
-    print(f"Loading weights from {model_path}")
-    model.load_state_dict(torch.load(model_path, map_location=device))
-    model.eval()
+    adata = sc.read_h5ad(args.data_path)
+    if not adata.n_obs:
+        raise ValueError("Prediction input is empty")
+    features = np.load(args.drug_feat_path, allow_pickle=True).item()
+    dataset = L1000Dataset(adata, features, include_target=False)
+    if set(dataset.pert_indices).difference(features):
+        raise ValueError("Missing drug features for one or more pert_idx values")
+    device = torch.device(args.device if torch.cuda.is_available() else "cpu")
+    model = load_model(args, adata.n_vars, device)
+    predictions = np.empty(adata.shape, dtype=np.float32)
+    start = 0
+    for batch in DataLoader(dataset, batch_size=args.batch_size, shuffle=False):
+        pred, _, _ = model(*(batch[k].to(device) for k in ("x0", "drug_feat", "dose", "time")))
+        predictions[start:start + len(pred)] = pred.cpu().numpy()
+        start += len(pred)
 
-    all_preds = []
-    all_trues = []
-    all_x0s = []
-
-    with torch.no_grad():
-        for batch in test_loader:
-            x0 = batch["x0"].to(device)
-            x_pred, _, _ = model(
-                x0,
-                batch["drug_feat"].to(device),
-                batch["dose"].to(device),
-                batch["time"].to(device),
-            )
-            all_preds.append(x_pred)
-            all_trues.append(batch["x_target"].to(device))
-            all_x0s.append(x0)
-
-    all_preds = torch.cat(all_preds, dim=0)
-    all_trues = torch.cat(all_trues, dim=0)
-    all_x0s = torch.cat(all_x0s, dim=0)
-
-    metrics = compute_metrics_gpu(all_trues, all_preds, all_x0s, device)
-
-    print(f"\nResults for {split}:")
-    for k, v in metrics.items():
-        print(f"{k}: {v:.4f}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if output.suffix == ".npy":
+        np.save(output, predictions)
+    else:
+        sc.AnnData(X=predictions, obs=adata.obs.copy(), var=adata.var.copy()).write_h5ad(output)
+    print(f"Saved predictions {predictions.shape} to {output}")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--batch_size", type=int, default=128)
-    parser.add_argument("--split", type=str, default="split_1")
-    parser.add_argument("--device", type=str, default="cuda:0")
-    parser.add_argument("--latent_dim", type=int, default=256)
-    parser.add_argument("--drug_dim", type=int, default=128)
-    parser.add_argument("--model_path", type=str, default="")
-    parser.add_argument("--data_path", type=str, default=str(DEFAULT_DATA_PATH))
-    parser.add_argument("--drug_feat_path", type=str, default=str(DEFAULT_DRUG_FEAT_PATH))
-    evaluate(parser.parse_args())
+    from main import build_parser
+
+    evaluate(build_parser().parse_args())

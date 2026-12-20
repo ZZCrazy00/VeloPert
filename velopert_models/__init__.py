@@ -8,7 +8,13 @@ from velopert_models.model import (
     VeloPert,
 )
 
+MODEL_REGISTRY = {
+    "velopert": VeloPert,
+    "cond_latent_ode": CondLatentODE,
+}
+
 __all__ = [
+    "MODEL_REGISTRY",
     "VeloPert",
     "CondLatentODE",
     "CondLatentODEFunc",

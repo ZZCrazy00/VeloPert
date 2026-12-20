@@ -4,18 +4,19 @@ Use `./run.sh` for routine work. The public command surface is intentionally
 small; local paper-analysis and queue scripts are excluded from the default
 GitHub export.
 
-## Train And Evaluate
+## Train, Evaluate, And Predict
 
 ```bash
 ./run.sh train --split split_1 --device cuda:0 --epochs 100 --batch_size 128
 ./run.sh eval --split split_1 --device cuda:0 --batch_size 128
+./run.sh predict --split split_1 --device cuda:0 --output_path result/predictions.npy
 ```
 
 ## Continuous Generalization
 
 ```bash
-./run.sh eval-time --split time_extrap_clean --ckpt saved_models/velopert_time_extrap_clean_best.pth
-./run.sh eval-dose --split dose_extrap --ckpt saved_models/velopert_dose_extrap_best.pth
+./run.sh eval-time --split time_extrap_clean
+./run.sh eval-dose --split dose_extrap
 ```
 
 ## Data Utilities

@@ -12,16 +12,10 @@ project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
-from velopert_models.cond_latent_ode import CondLatentODE
-from velopert_models.model import VeloPert
+from velopert_models import MODEL_REGISTRY
 from velopert_utils.data_utils import load_l1000_mdmt
 from velopert_utils.metrics import evaluate_model, format_metrics
 from velopert_utils.paths import DEFAULT_DATA_PATH, DEFAULT_DRUG_FEAT_PATH, build_checkpoint_path, resolve_checkpoint_path
-
-MODEL_REGISTRY = {
-    "velopert": VeloPert,
-    "cond_latent_ode": CondLatentODE,
-}
 
 def set_seed(seed):
     torch.manual_seed(seed)
