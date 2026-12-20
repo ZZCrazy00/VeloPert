@@ -152,28 +152,8 @@ def main() -> None:
     split_df.to_csv(split_path, index=False)
     pd.DataFrame(audits).to_csv(audit_path, index=False)
 
-    req = [
-        "# Missing Annotation Requirements for MoA/Scaffold OOD",
-        "",
-        "当前 L1000 MDMT h5ad 中可用字段包括 `pert_id`, `cmap_name`, `cell_iname`, `pert_dose`, `pert_time`，但没有可直接使用的 MoA 或 chemical scaffold 注释。",
-        "",
-        "要构建 leave-MoA-out，需要：",
-        "- `pert_id` 或 `cmap_name` 到标准 MoA/target class 的映射表。",
-        "- 每个 MoA 至少包含足够数量的药物，建议 >= 5 drugs/MoA，才能稳定划分 train/valid/test。",
-        "",
-        "要构建 leave-chemical-scaffold-out，需要：",
-        "- `pert_id` 到 canonical SMILES/InChIKey 的映射表。",
-        "- RDKit 可解析的 SMILES，并用 Bemis-Murcko scaffold 或相似 scaffold grouping 生成 scaffold ID。",
-        "- scaffold group 级别划分，确保 train/test scaffold overlap 为 0。",
-        "",
-        "在缺少这些注释前，不应编造 MoA/scaffold OOD 结果。",
-    ]
-    missing_path = out_dir / "missing_annotation_requirements.md"
-    missing_path.write_text("\n".join(req) + "\n", encoding="utf-8")
-
     print(split_path)
     print(audit_path)
-    print(missing_path)
     print(pd.DataFrame(audits).to_string(index=False))
 
 
