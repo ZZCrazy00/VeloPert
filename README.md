@@ -1,15 +1,8 @@
 # VeloPert
 
-VeloPert is an independent continuous-time perturbation model for predicting
-drug-induced gene-expression responses from control expression, drug features,
-dose, and time.
+VeloPert: a conditional neural ordinary differential equationmodel for continuous-time and dose-conditioned transcriptional response prediction
 
-The model maps control expression into a latent state, encodes molecular drug
-features with dose-conditioned modulation, evolves the latent state through a
-drug-conditioned Neural ODE, and decodes the result with a smooth time
-embedding to predict treated expression. Training uses reconstruction,
-direction, and differential-expression magnitude losses. A compact
-`cond_latent_ode` variant is included for architecture comparisons.
+Predicting drug-induced transcriptional responses across unobserved concentrations and exposure times remains a central challenge in virtual cell modeling. Despite their extensive coverage of chemical perturbations, existing transcriptomic atlases provide limited temporal resolution, hindering the characterization of dynamic cellular responses. Here, we introduce VeloPert, a conditional neural ordinary differential equation model that captures the continuous evolution of drug-induced transcriptional responses. VeloPert encodes matched untreated expression profiles into initial latent cellular states. Drug concentration continuously modulates the latent velocity field by scaling and shifting features derived from molecular fingerprints. Numerical integration of this field enables prediction at arbitrary exposure times. We evaluated VeloPert using 68,830 L1000 expression profiles collected at 3, 6 and 24 h. Across 30 time and dose generalization settings, VeloPert achieved the highest Pearson correlation between predicted and observed expression changes, averaging 0.6478, a 15.4\% relative improvement over a state-of-the-art baseline (0.5612). VeloPert further preserved differential gene expression rankings and pathway signatures in unseen drug–cell line combinations. These findings highlight the potential of continuous dynamical modeling to guide experimental design and facilitate the investigation of drug-induced transcriptional dynamics.
 
 ## Repository
 
